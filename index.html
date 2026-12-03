@@ -73,6 +73,22 @@ footer a{color:var(--doux)}
   font:.75rem system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.25);line-height:1.6}
 .legende-terr i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;opacity:.85}
 .leaflet-popup-content ul{margin:4px 0 0;padding-left:16px}
+.y-aller{display:table;margin-top:8px;padding:6px 12px;border-radius:6px;background:#0b7285;color:#fff !important;
+  text-decoration:none;font-weight:600;font-size:.82rem}
+.y-aller:hover{background:#095c6b}
+#info{float:right;margin-left:6px;background:none;border:1px solid var(--trait);border-radius:50%;width:26px;height:26px;
+  color:var(--encre);cursor:pointer;font-size:.9rem;line-height:1;padding:0}
+#accueil{position:fixed;inset:0;z-index:5000;background:rgba(10,15,20,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#accueil[hidden]{display:none}
+#accueil .boite{background:var(--panneau);color:var(--encre);border-radius:12px;max-width:540px;width:100%;max-height:100%;
+  overflow-y:auto;padding:22px 24px;box-shadow:0 10px 40px rgba(0,0,0,.35);line-height:1.5;font-size:.92rem}
+#accueil h2{margin:0 0 8px;font-size:1.25rem}
+#accueil ul{padding-left:18px;margin:8px 0}
+#accueil li{margin-bottom:4px}
+#accueil .petit{font-size:.8rem;color:var(--doux)}
+#accueil label.petit{display:flex;align-items:center;gap:6px;margin:8px 0 14px}
+#accueil-ok{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:var(--accent);color:#fff;
+  font-size:.95rem;font-weight:600;cursor:pointer}
 #bascule{display:none}
 @media (max-width:760px){
   #app{flex-direction:column-reverse}
@@ -97,6 +113,7 @@ footer a{color:var(--doux)}
   <aside id="panneau">
     <header>
       <button id="bascule" type="button" aria-expanded="true">Masquer</button>
+      <button id="info" type="button" title="À propos de la carte" aria-label="À propos de la carte">ⓘ</button>
       <h1>Défense animale à La Réunion</h1>
       <p class="sous">Fourrières, refuges, dispensaires, vétérinaires et associations : liste non exhaustive.</p>
     </header>
@@ -118,7 +135,28 @@ footer a{color:var(--doux)}
   <div id="carte" role="region" aria-label="Carte"></div>
 </div>
 
+<div id="accueil" role="dialog" aria-modal="true" aria-labelledby="accueil-titre" hidden>
+  <div class="boite">
+    <h2 id="accueil-titre">Défense animale à La Réunion</h2>
+    <p>Cette carte rassemble, en un seul endroit, les structures qui viennent en aide aux animaux sur l'île :</p>
+    <ul>
+      <li><b style="color:var(--fourriere)">Fourrières</b> : un chien ou un chat errant ou perdu y est d'abord emmené ;</li>
+      <li><b style="color:var(--refuge)">Refuges et SPA</b> : pour adopter ou confier un animal ;</li>
+      <li><b style="color:var(--dispensaire)">Dispensaire</b> et <b style="color:var(--veterinaire)">vétérinaires</b> : pour soigner, identifier, stériliser ;</li>
+      <li><b>Territoires colorés</b> : cliquez sur votre commune pour savoir quelle campagne de stérilisation contacter
+        (gratuite ou à prix réduit pour les foyers modestes) et quelle fourrière couvre votre secteur ;</li>
+      <li><b>Associations et relais</b> : dans le panneau, avec leurs contacts.</li>
+    </ul>
+    <p>Cliquez sur un point pour voir ses coordonnées, puis sur <b>« Y aller »</b> pour obtenir l'itinéraire dans Google Maps.</p>
+    <p class="petit">Liste non exhaustive, établie en décembre 2026 à partir de sources publiques. Appelez avant de vous
+      déplacer. Une erreur ou un oubli ? Signalez-le sur le dépôt GitHub du projet.</p>
+    <label class="petit"><input type="checkbox" id="accueil-plus"> Ne plus afficher ce message</label>
+    <button type="button" id="accueil-ok">Découvrir la carte</button>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="donnees/donnees.js"></script>
 <script>
 const CATS = {
   fourriere:   {lib: "Fourrières",    un: "Fourrière",        couleur: "--fourriere",  gros: true},
@@ -151,14 +189,21 @@ function fiche(p){
   return lignes.join("<br>");
 }
 
+// Itinéraire Google Maps depuis la position de l'utilisateur. Quand notre point n'est qu'approximatif,
+// on donne l'adresse en clair : Google la situe souvent mieux que notre centre de rue.
+function itineraire(p, lat, lon){
+  const dest = p.approximatif
+    ? `${p.nom}, ${p.adresse}, ${p.code_postal} ${p.commune}, La Réunion`
+    : `${lat.toFixed(6)},${lon.toFixed(6)}`;
+  return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(dest);
+}
+
 const carte = L.map("carte", {zoomControl: true, zoomSnap: 0.25}).setView([-21.13, 55.53], 10);
 const wmts = (couche, format) => "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal" +
   `&LAYER=${couche}&TILEMATRIXSET=PM&FORMAT=${format}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
 const ign = '&copy; <a href="https://www.ign.fr/">IGN</a> – Géoplateforme · Adresses : BAN';
 const fonds = {
   "Plan IGN": L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "image/png"), {maxZoom: 19, attribution: ign}),
-  "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Adresses : BAN'}),
   "Photographies aériennes": L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS", "image/jpeg"), {maxZoom: 19, attribution: ign}),
 };
 fonds["Plan IGN"].addTo(carte);
@@ -196,11 +241,10 @@ function icone(cat){
     html: `<div class="marqueur ${c.gros ? "gros" : ""}" style="background:${css(c.couleur)}"></div>`});
 }
 
-Promise.all([
-  fetch("donnees/structures.geojson").then(r => r.json()),
-  fetch("donnees/communes_974.geojson").then(r => r.json()),
-  fetch("donnees/sans_adresse.json").then(r => r.json()),
-]).then(([geo, communes, sans]) => {
+// Données embarquées (donnees/donnees.js) : la carte marche aussi en ouvrant le fichier directement.
+function demarrer(){
+  if(!window.DONNEES) throw new Error("fichier donnees/donnees.js introuvable");
+  const {structures: geo, communes, sansAdresse: sans} = window.DONNEES;
   annexes = sans;
 
   // Territoires des campagnes de stérilisation : une couleur par intercommunalité, fiche au clic sur une commune.
@@ -250,6 +294,7 @@ Promise.all([
     const m = L.marker([lat, lon], {icon: icone(p.categorie), title: p.nom, zIndexOffset: c.gros ? 500 : 0});
     m.bindPopup(`<div class="cat" style="color:${css(c.couleur)}">${c.un}</div><h3>${esc(p.nom)}</h3>${fiche(p)}` +
       (p.approximatif ? `<div class="approx">Position approximative (rue ou quartier)</div>` : "") +
+      `<a class="y-aller" href="${itineraire(p, lat, lon)}" target="_blank" rel="noopener">Y aller ↗</a>` +
       `<div style="color:#888;font-size:.72rem;margin-top:4px">Source : ${esc(p.source)}</div>`, {maxWidth: 300});
     m.addTo(couches[p.categorie]);
     marqueurs[i] = m;
@@ -257,9 +302,7 @@ Promise.all([
   carte.fitBounds(L.geoJSON(communes).getBounds(), {padding: [10, 10]});
   construireFiltres();
   afficher();
-}).catch(e => {
-  document.getElementById("liste").innerHTML = `<div class="carte-info">Impossible de charger les données (${esc(e.message)}).</div>`;
-});
+}
 
 function construireFiltres(){
   const el = document.getElementById("filtres");
@@ -336,8 +379,28 @@ function replier(oui){
   b.setAttribute("aria-expanded", !oui);
   setTimeout(() => carte.invalidateSize(), 50);
 }
+// Fenêtre d'accueil : affichée à la première visite, rouvrable avec le bouton ⓘ.
+const accueil = document.getElementById("accueil");
+function ouvrirAccueil(){ accueil.hidden = false; document.getElementById("accueil-ok").focus(); }
+function fermerAccueil(){
+  accueil.hidden = true;
+  if(document.getElementById("accueil-plus").checked){ try { localStorage.setItem("accueil-vu", "1"); } catch(e) {} }
+}
+document.getElementById("accueil-ok").addEventListener("click", fermerAccueil);
+accueil.addEventListener("click", e => { if(e.target === accueil) fermerAccueil(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !accueil.hidden) fermerAccueil(); });
+document.getElementById("info").addEventListener("click", ouvrirAccueil);
+let dejaVu = false;
+try { dejaVu = localStorage.getItem("accueil-vu") === "1"; } catch(e) {}
+if(!dejaVu) ouvrirAccueil();
+
 document.getElementById("bascule").addEventListener("click", () =>
   replier(!document.getElementById("panneau").classList.contains("replie")));
+
+// Démarrage en fin de script, une fois toutes les fonctions et constantes définies.
+try { demarrer(); } catch(e) {
+  document.getElementById("liste").innerHTML = `<div class="carte-info">Impossible de charger les données (${esc(e.message)}).</div>`;
+}
 </script>
 </body>
 </html>

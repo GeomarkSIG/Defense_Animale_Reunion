@@ -21,16 +21,19 @@ carte s'accompagne d'un annuaire des associations de sauvetage et relais, et des
 | `donnees/sans_adresse.json` | Associations sans local, relais hors île, campagnes de stérilisation, contacts utiles |
 | `donnees/communes_974.geojson` | Contours des communes (geo.api.gouv.fr) |
 | `scripts/geocoder.py` | Géocode le CSV avec la Base Adresse Nationale et produit le GeoJSON |
+| `scripts/construire_donnees.py` | Regroupe toutes les données dans `donnees/donnees.js`, lu par la carte |
+| `donnees/donnees.js` | Fichier généré : ne pas le modifier à la main |
 
 ## Mettre à jour
 
 1. Modifier `donnees/structures_localisees.csv` (séparateur `;`). Si une adresse est mal reconnue, renseigner la
    colonne `requete` avec une adresse que la BAN connaît (la position est alors signalée comme approximative).
-2. Relancer le géocodage : `python scripts/geocoder.py .`
-3. Pour les structures sans adresse, modifier directement `donnees/sans_adresse.json`.
+2. Relancer le géocodage : `python scripts/geocoder.py .` (il régénère aussi `donnees/donnees.js`).
+3. Pour les structures sans adresse, modifier `donnees/sans_adresse.json`, puis lancer
+   `python scripts/construire_donnees.py .`
 
-Aperçu local : `python -m http.server` puis http://localhost:8000. Ouvrir le fichier directement ne suffit pas, car
-le navigateur bloque alors le chargement des données.
+Aperçu local : ouvrir simplement `index.html` dans le navigateur. Les données sont embarquées dans `donnees.js` et
+le fond de carte IGN accepte l'ouverture directe.
 
 ## Sources
 

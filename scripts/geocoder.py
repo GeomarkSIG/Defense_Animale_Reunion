@@ -98,6 +98,9 @@ def main(racine):
         json.dump({"type": "FeatureCollection", "features": feats}, fh, ensure_ascii=False, indent=1)
     print(f"{len(feats)} structures localisées sur {len(lignes)}")
 
+    from construire_donnees import construire
+    construire(racine)
+
 
 if __name__ == "__main__":
     main(sys.argv[1])
