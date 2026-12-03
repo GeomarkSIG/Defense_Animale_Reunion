@@ -80,6 +80,11 @@ footer .credit b{color:var(--encre)}
   font:.75rem system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.25);line-height:1.6}
 .legende-terr i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;opacity:.85}
 .leaflet-popup-content ul{margin:4px 0 0;padding-left:16px}
+.boutons{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.boutons .y-aller{margin-top:0}
+.horaires{display:inline-block;padding:6px 10px;border-radius:6px;border:1px solid #0b7285;color:#0b7285 !important;
+  text-decoration:none;font-weight:600;font-size:.82rem}
+.horaires:hover{background:#e6f3f5}
 .y-aller{display:table;margin-top:8px;padding:6px 12px;border-radius:6px;background:#0b7285;color:#fff !important;
   text-decoration:none;font-weight:600;font-size:.82rem}
 .y-aller:hover{background:#095c6b}
@@ -210,7 +215,8 @@ footer .credit b{color:var(--encre)}
         la stérilisation d'un chien ou d'un chat est gratuite ou à prix réduit, jusqu'à 2 animaux par an ;</li>
       <li><b>Associations et relais</b> : dans le panneau, avec leurs contacts.</li>
     </ul>
-    <p>Cliquez sur un point pour voir ses coordonnées, puis sur <b>« Y aller »</b> pour obtenir l'itinéraire dans Google Maps.</p>
+    <p>Cliquez sur un point pour voir ses coordonnées, puis sur <b>« Y aller »</b> pour obtenir l'itinéraire dans
+      Google Maps, ou sur <b>« Horaires »</b> pour consulter ses horaires d'ouverture à jour.</p>
     <p class="petit">Liste non exhaustive, établie en décembre 2026 à partir de sources publiques. Appelez avant de vous
       déplacer. Une erreur ou un oubli ? Signalez-le sur le dépôt GitHub du projet.</p>
     <div class="signature"><span class="logo" aria-hidden="true">G</span>
@@ -262,6 +268,13 @@ function detailsCampagne(s){
           ["Justificatifs", s.justificatifs], ["Comment faire", s.demarche], ["Statut", s.statut]]
     .filter(([, v]) => v).map(([k, v]) => `<br><b class="sous-titre">${k} :</b> ${esc(v)}`).join("") +
     (s.source ? `<br><span style="color:#888;font-size:.72rem">Source : ${esc(s.source)}</span>` : "");
+}
+
+// Fiche Google Maps de l'établissement (horaires à jour, photos, avis). Les horaires ne sont pas recopiés
+// dans la carte : les conditions de Google l'interdisent et ils seraient vite périmés ; on renvoie vers la fiche.
+function ficheGoogle(p){
+  return "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(`${p.nom}, ${p.adresse}, ${p.code_postal} ${p.commune}, La Réunion`);
 }
 
 // Itinéraire Google Maps depuis la position de l'utilisateur. Quand notre point n'est qu'approximatif,
@@ -370,7 +383,8 @@ function demarrer(){
     const m = L.marker([lat, lon], {icon: icone(p.categorie, ...decalage[i]), title: p.nom, zIndexOffset: c.gros ? 500 : 0});
     m.bindPopup(`<div class="cat" style="color:${css(c.couleur)}">${c.un}</div><h3>${esc(p.nom)}</h3>${fiche(p)}` +
       (p.approximatif ? `<div class="approx">Position approximative (rue ou quartier)</div>` : "") +
-      `<a class="y-aller" href="${itineraire(p, lat, lon)}" target="_blank" rel="noopener">Y aller ↗</a>` +
+      `<div class="boutons"><a class="y-aller" href="${itineraire(p, lat, lon)}" target="_blank" rel="noopener">Y aller ↗</a>` +
+      `<a class="horaires" href="${ficheGoogle(p)}" target="_blank" rel="noopener" title="Horaires d'ouverture à jour sur Google Maps">🕒 Horaires</a></div>` +
       `<div style="color:#888;font-size:.72rem;margin-top:4px">Source : ${esc(p.source)}</div>`, {maxWidth: 300});
     m.addTo(couches[p.categorie]);
     marqueurs[i] = m;
