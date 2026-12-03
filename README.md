@@ -9,7 +9,7 @@ Le projet rassemble en un seul endroit les acteurs de la protection animale de l
 - 3 refuges et SPA ;
 - le dispensaire de la SPA ;
 - 59 cliniques et cabinets vétérinaires ;
-- 48 associations de sauvetage et relais.
+- 47 associations de sauvetage et relais.
 
 Il couvre aussi les campagnes de stérilisation des 5 intercommunalités.
 
