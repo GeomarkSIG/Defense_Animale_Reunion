@@ -56,6 +56,13 @@ h1{font-size:1.2rem;margin:0 0 4px}
 .groupe{padding:10px 16px 4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--doux);font-weight:600}
 footer{padding:8px 16px;border-top:1px solid var(--trait);font-size:.72rem;color:var(--doux);line-height:1.4}
 footer a{color:var(--doux)}
+footer .credit{margin-top:5px;padding-top:5px;border-top:1px solid var(--trait)}
+footer .credit b{color:var(--encre)}
+#accueil .signature{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:9px 11px;border-radius:8px;
+  background:var(--fond);font-size:.8rem;line-height:1.4}
+#accueil .signature .logo{flex:none;width:34px;height:34px;border-radius:8px;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem}
+#accueil .signature a{color:var(--accent)}
 #carte{flex:1;height:100%}
 .leaflet-popup-content{font-size:.85rem;line-height:1.45;margin:12px 14px}
 .leaflet-popup-content h3{margin:0 0 2px;font-size:.95rem}
@@ -134,6 +141,10 @@ footer a{color:var(--doux)}
       des vétérinaires, sites des intercommunalités (TCO, CINOR, CIREST, CIVIS, CASUD), APPAR. Géocodage : Base Adresse
       Nationale. Données de décembre 2026, à vérifier avant tout déplacement.
       <a href="https://github.com/GeomarkSIG/Defense_Animale_Reunion">Signaler une erreur</a>.
+      <div class="credit">Conception et réalisation : <b>Geomark SIG Solutions</b> · Robin Maume, géomaticien ·
+        <a href="https://geomark-sig.fr/" target="_blank" rel="noopener">geomark-sig.fr</a> ·
+        <a href="mailto:contact@geomark-sig.fr">contact@geomark-sig.fr</a><br>
+        Données sous Licence Ouverte 2.0, code sous licence MIT.</div>
     </footer>
   </aside>
   <div id="carte" role="region" aria-label="Carte"></div>
@@ -202,6 +213,10 @@ footer a{color:var(--doux)}
     <p>Cliquez sur un point pour voir ses coordonnées, puis sur <b>« Y aller »</b> pour obtenir l'itinéraire dans Google Maps.</p>
     <p class="petit">Liste non exhaustive, établie en décembre 2026 à partir de sources publiques. Appelez avant de vous
       déplacer. Une erreur ou un oubli ? Signalez-le sur le dépôt GitHub du projet.</p>
+    <div class="signature"><span class="logo" aria-hidden="true">G</span>
+      <span>Carte conçue par <b>Geomark SIG Solutions</b> (Robin Maume, géomaticien à La Réunion), en données ouvertes.
+        Ajout, correction ou retrait d'une structure : <a href="mailto:contact@geomark-sig.fr">contact@geomark-sig.fr</a> ·
+        <a href="https://geomark-sig.fr/" target="_blank" rel="noopener">geomark-sig.fr</a></span></div>
     <label class="petit"><input type="checkbox" id="accueil-plus"> Ne plus afficher ce message</label>
     <button type="button" id="accueil-ok">Découvrir la carte</button>
   </div>

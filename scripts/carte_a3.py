@@ -396,7 +396,17 @@ def main():
     texte(CX, yb + 11.3, "bouton « Y aller » vers Google Maps, conditions de chaque campagne de stérilisation.", 5.8, DOUX)
     texte(CX, yb + 17, "Sources : Préfecture de La Réunion (associations 2023, stérilisation), Ordre des vétérinaires,", 5.0, DOUX)
     texte(CX, yb + 19.4, "intercommunalités (TCO, CINOR, CIREST, CIVIS, CASUD), RNA. Adresses : BAN. Contours : IGN / geo.api.gouv.fr.", 5.0, DOUX)
-    texte(CX, yb + 21.8, "Positions parfois approximatives. Réalisation : Geomark SIG.", 5.0, DOUX)
+    texte(CX, yb + 21.8, "Positions parfois approximatives. Données : Licence Ouverte 2.0 · Carte : CC BY 4.0.", 5.0, DOUX)
+
+    # Bloc Geomark (au-dessus du QR code)
+    gy = yb - 22
+    fig.add_artist(Rectangle((CX, HAUT - gy - 15.5), CW - 2, 15.5, transform=mm, facecolor="#eef6f7", edgecolor="#0b7285", lw=0.6))
+    fig.add_artist(Rectangle((CX + 2.5, HAUT - gy - 13), 10.5, 10.5, transform=mm, color="#0b7285"))
+    texte(CX + 7.75, gy + 8.6, "G", 15, "white", "bold", ha="center")
+    texte(CX + 16, gy + 5.4, "Conception et réalisation : Geomark SIG Solutions", 8.0, "#0b7285", "bold")
+    texte(CX + 16, gy + 9.0, "Robin Maume, géomaticien · geomark-sig.fr · contact@geomark-sig.fr", 6.6)
+    texte(CX + 16, gy + 12.4, "Carte collaborative en données ouvertes : signalez un ajout, une correction ou un retrait à contact@geomark-sig.fr.",
+          5.6, DOUX)
 
     sortie = os.path.join(RACINE, "sorties")
     os.makedirs(sortie, exist_ok=True)
