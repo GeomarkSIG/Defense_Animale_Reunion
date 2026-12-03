@@ -256,6 +256,7 @@ function fiche(p){
   const lignes = [];
   if(p.adresse) lignes.push(esc(`${p.adresse}, ${p.code_postal} ${p.commune}`));
   if(p.telephone) lignes.push("☎ " + tel(p.telephone));
+  if(p.horaires) lignes.push("🕒 " + esc(p.horaires));
   if(p.email) lignes.push(`✉ <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
   if(p.web) lignes.push("🔗 " + lien(p.web));
   if(p.notes) lignes.push(`<i>${esc(p.notes)}</i>`);
@@ -382,7 +383,7 @@ function demarrer(){
     const [lon, lat] = f.geometry.coordinates;
     const m = L.marker([lat, lon], {icon: icone(p.categorie, ...decalage[i]), title: p.nom, zIndexOffset: c.gros ? 500 : 0});
     m.bindPopup(`<div class="cat" style="color:${css(c.couleur)}">${c.un}</div><h3>${esc(p.nom)}</h3>${fiche(p)}` +
-      (p.approximatif ? `<div class="approx">Position approximative (rue ou quartier)</div>` : "") +
+      (p.approximatif ? `<div class="approx">Emplacement indicatif : se référer à l'adresse</div>` : "") +
       `<div class="boutons"><a class="y-aller" href="${itineraire(p, lat, lon)}" target="_blank" rel="noopener">Y aller ↗</a>` +
       `<a class="horaires" href="${ficheGoogle(p)}" target="_blank" rel="noopener" title="Horaires d'ouverture à jour sur Google Maps">🕒 Horaires</a></div>` +
       `<div style="color:#888;font-size:.72rem;margin-top:4px">Source : ${esc(p.source)}</div>`, {maxWidth: 300});
@@ -443,7 +444,7 @@ function afficher(){
         ? `<div class="carte-info" style="color:var(--doux)">${esc(annexes.sterilisation_cadre)}</div>` : "";
       return `<div class="groupe">${titre} (${f.length})</div>` + intro + f.map(a => `<div class="carte-info"><b>${esc(a.nom)}</b>` +
         (a.conditions ? detailsCampagne(a) : "") +
-        [a.commune && `📍 Siège : ${esc(a.commune)} <span style="color:var(--doux)">(${esc(a.source_commune)})</span>`,
+        [a.commune && `📍 Siège : ${esc(a.commune)}`,
          a.secteur && esc(a.secteur), a.horaires && esc(a.horaires), a.telephone && "☎ " + tel(a.telephone),
          a.email && `✉ <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`, a.web && "🔗 " + lien(a.web),
          a.notes && `<i>${esc(a.notes)}</i>`].filter(Boolean).join("<br>") + `</div>`).join("");

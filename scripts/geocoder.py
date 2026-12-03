@@ -89,7 +89,7 @@ def main(racine):
     for l in lignes:
         if not l["lon"]:
             continue
-        props = {k: l[k] for k in ("categorie", "nom", "adresse", "code_postal", "commune", "telephone",
+        props = {k: l.get(k, "") for k in ("categorie", "nom", "adresse", "code_postal", "commune", "telephone", "horaires",
                                    "email", "web", "notes", "source")}
         props["approximatif"] = l["precision"] != "housenumber" or bool(l.get("requete"))
         feats.append({"type": "Feature", "properties": props,

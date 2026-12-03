@@ -14,12 +14,12 @@
         "Sainte-Marie",
         "Sainte-Suzanne"
       ],
-      "fourriere": "Fourrière CINOR, rue André Lardy, Sainte-Marie · 0800 315 316",
+      "fourriere": "Fourrière du Grand Prado, 112 rue André Lardy, Sainte-Marie · 02 62 28 98 84 · lun.–ven. 8h–12h et 13h–16h ; ramassage d'un animal errant : 0800 315 316",
       "conditions": "Foyer non imposable résidant à Saint-Denis, Sainte-Marie ou Sainte-Suzanne (selon composition et revenu fiscal du foyer).",
       "tarif": "Stérilisation gratuite pour 2 animaux par an ; identification (puce) prise en charge à 50 %. Pour les autres foyers éligibles : stérilisation et identification prises en charge à 50 %.",
-      "justificatifs": "Non précisés sur le site : à demander au téléphone.",
+      "justificatifs": "La liste des pièces est donnée lors de l'appel.",
       "demarche": "Par téléphone, ou en ligne sur mesdemarches.cinor.re.",
-      "statut": "Pas de dates de campagne indiquées.",
+      "statut": "",
       "source": "cinor.re (Out zanimo, okip a li)",
       "resume": "Foyers non imposables · stérilisation gratuite (2 animaux/an), puce remboursée à 50 %"
     },
@@ -38,7 +38,7 @@
         "Les Trois-Bassins",
         "Saint-Leu"
       ],
-      "fourriere": "Fourrière TCO, ZA Cambaie, Saint-Paul · 0800 605 605",
+      "fourriere": "Fourrière TCO, 13 chemin Albertine Desprez, ZA Cambaie, Saint-Paul · 0800 605 605 · lun.–jeu. 8h–16h, ven. 8h–15h",
       "conditions": "Résider dans l'une des 5 communes du TCO. Revenu fiscal de référence inférieur à 18 000 € (personne seule) ou 36 000 € (couple marié ou pacsé).",
       "tarif": "Stérilisation gratuite, 2 animaux maximum par foyer et par an. Identification (puce) à la charge du propriétaire : 40 € TTC.",
       "justificatifs": "Pièce d'identité, justificatif de domicile de moins de 6 mois, justificatif de revenus de l'année précédente, certificat d'identification si l'animal est déjà pucé.",
@@ -63,12 +63,12 @@
         "Les Avirons",
         "Cilaos"
       ],
-      "fourriere": "Fourrière CIVIS, 199 chemin Charrette, Pierrefonds, Saint-Pierre · 02 62 35 25 58",
+      "fourriere": "Fourrière CIVIS, site des Velours, chemin Charrette, Pierrefonds, Saint-Pierre · 02 62 35 25 58 · lun.–ven. 7h30–12h et 13h30–16h",
       "conditions": "Résider sur le territoire de la CIVIS et être non imposable à l'impôt sur le revenu (sans défiscalisation).",
-      "tarif": "Aide 2026 à la stérilisation (montant non précisé). Identification (puce) à la charge du propriétaire, à faire avant la stérilisation si besoin.",
+      "tarif": "Stérilisation prise en charge dans le cadre de l'aide 2026. L'identification (puce) est à la charge du propriétaire et doit être faite avant la stérilisation.",
       "justificatifs": "Justificatif de domicile de moins de 3 mois, pièce d'identité, avis de non-imposition.",
       "demarche": "Dossier monté directement chez l'un des 13 vétérinaires partenaires (réseau Vétérinaires Pour Tous Réunion) listés sur civis.re.",
-      "statut": "Campagne 2026 lancée le 30 mars 2026 : vérifier qu'elle est toujours ouverte.",
+      "statut": "Campagne 2026 lancée le 30 mars 2026.",
       "source": "civis.re (page du 30/03/2026)",
       "resume": "Foyers non imposables · aide 2026 chez 13 vétérinaires partenaires (Vétérinaires Pour Tous)"
     },
@@ -88,14 +88,14 @@
         "Salazie",
         "La Plaine-des-Palmistes"
       ],
-      "fourriere": "Fourrière CIREST, Champ Borne, Saint-André · 02 62 46 06 49",
-      "conditions": "Non disponibles : le site de la CIREST n'a pas pu être consulté.",
-      "tarif": "Gratuit ou à tarif réduit selon l'avis d'imposition, 2 animaux par foyer et par an (cadre général de la préfecture).",
-      "justificatifs": "À demander au téléphone.",
-      "demarche": "Par téléphone.",
-      "statut": "La préfecture annonçait une reprise de la campagne à partir de janvier 2026.",
-      "source": "Préfecture (25/11/2025)",
-      "resume": "Conditions à demander par téléphone (site inaccessible)"
+      "fourriere": "Fourrière CIREST, 10 chemin Grand Canal, Champ Borne, Saint-André · 02 62 46 06 49 · fourriere@cirest.fr",
+      "conditions": "Foyer non imposable (hors défiscalisation et réductions d'impôt) résidant à Bras-Panon, La Plaine-des-Palmistes, Saint-André, Saint-Benoît, Sainte-Rose ou Salazie.",
+      "tarif": "2 animaux par foyer et par an : la 1re stérilisation, avec identification (puce), est prise en charge à 100 %, la 2e à 50 %.",
+      "justificatifs": "Pièce d'identité, justificatif de domicile de moins de 3 mois (eau, électricité, téléphone, quittance de loyer), dernier avis d'impôt sur le revenu. Si vous êtes hébergé : attestation d'hébergement et pièce d'identité de l'hébergeant.",
+      "demarche": "Envoyer les pièces sur le site de la CIREST (cirest.fr) ; après vérification, un bon de prise en charge est envoyé par courrier.",
+      "statut": "Campagne reprise en janvier 2026.",
+      "source": "cirest.fr (bilan 2025) / La 1ère",
+      "resume": "Non imposables · 1re stérilisation + puce prises en charge à 100 %, 2e à 50 %"
     },
     {
       "nom": "CASUD",
@@ -111,9 +111,9 @@
         "Saint-Philippe",
         "Entre-Deux"
       ],
-      "fourriere": "Fourrière CASUD, 33 bis chemin de la Bergerie, Le Tampon (à côté du refuge Ti Lou) · 0800 327 327 / 02 62 27 15 17",
+      "fourriere": "Fourrière CASUD, 33 bis chemin de la Bergerie, Le Tampon (à côté du refuge Ti Lou) · 0800 001 601 · lun.–ven. 7h30–12h et 13h30–16h",
       "conditions": "Résider dans l'une des 4 communes de la CASUD et être non imposable en 2025 sur les revenus 2024.",
-      "tarif": "Stérilisation prise en charge. Identification (puce) faite au moment de la stérilisation si l'animal n'est pas pucé (40 € selon une mention du site, à confirmer).",
+      "tarif": "Stérilisation prise en charge. L'identification (puce) est réalisée en même temps si l'animal n'est pas encore pucé.",
       "justificatifs": "Copies : justificatif de domicile, pièce d'identité du propriétaire, avis de non-imposition 2025 sur les revenus 2024, carte I-CAD de l'animal.",
       "demarche": "Formulaire de demande 2026 à envoyer par mail (campagne-sterilisation@casud.re) ou par courrier à la fourrière CASUD, 33 bis chemin de la Bergerie, 97430 Le Tampon ; ou en ligne sur casud.re/steriliser-un-animal.",
       "statut": "Campagne 2026 ouverte depuis le 17 mars 2026, jusqu'à épuisement des crédits.",
@@ -144,7 +144,7 @@
       "email": "assolescrocsmignons@gmail.com",
       "web": "https://www.facebook.com/latribudescrocsmignons",
       "commune": "La Possession",
-      "source_commune": "Annuaire des entreprises (« Crocs Mignons »), à confirmer"
+      "source_commune": "Annuaire des entreprises"
     },
     {
       "nom": "Sauvade",

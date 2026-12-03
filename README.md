@@ -6,7 +6,7 @@
 Le projet rassemble en un seul endroit les acteurs de la protection animale de l'île :
 
 - 6 fourrières (dont le futur centre animalier de l'Ouest) ;
-- 4 refuges et SPA ;
+- 3 refuges et SPA ;
 - le dispensaire de la SPA ;
 - 59 cliniques et cabinets vétérinaires ;
 - 48 associations de sauvetage et relais.
@@ -37,7 +37,7 @@ Il a deux usages :
   - relais hors de l'île ;
   - vétérinaires à domicile et contacts utiles (DAAF, I-CAD…).
 - **Carte A3** :
-  - version imprimable, avec les 70 structures numérotées et 2 encarts (Saint-Denis et Saint-Pierre – Le Tampon) ;
+  - version imprimable, avec les 69 structures numérotées et 2 encarts (Saint-Denis et Saint-Pierre – Le Tampon) ;
   - les listes en légende ;
   - un QR code vers la carte interactive.
 
