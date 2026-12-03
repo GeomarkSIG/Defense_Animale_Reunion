@@ -83,6 +83,67 @@ def charger():
     return geo, sans, communes
 
 
+def tuile_xy(lon, lat, z):
+    n = 2 ** z
+    x = (lon + 180) / 360 * n
+    y = (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * n
+    return x, y
+
+
+def tuile_lonlat(x, y, z):
+    n = 2 ** z
+    lon = x / n * 360 - 180
+    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+    return lon, lat
+
+
+def plan_ign(ax, z, alpha=0.6):
+    """Fond Plan IGN (Géoplateforme, WMTS) assemblé en mosaïque, posé en transparence sous les territoires.
+
+    Les tuiles sont gardées dans .cache/tuiles. Sur l'emprise de l'île, l'écart entre la projection
+    Web Mercator des tuiles et le repère en km de la carte reste inférieur à 0,5 %.
+    """
+    import io
+
+    import requests
+    from PIL import Image
+
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    lon0, lat0 = x0 / KX + LON0, y0 / KY + LAT0
+    lon1, lat1 = x1 / KX + LON0, y1 / KY + LAT0
+    tx0, ty0 = (int(v) for v in tuile_xy(lon0, lat1, z))
+    tx1, ty1 = (int(v) for v in tuile_xy(lon1, lat0, z))
+    mosaique = Image.new("RGB", ((tx1 - tx0 + 1) * 256, (ty1 - ty0 + 1) * 256), MER)
+    cache = os.path.join(RACINE, ".cache", "tuiles", str(z))
+    s = requests.Session()
+    s.headers["User-Agent"] = "carte-defense-animale-reunion/1.0"
+    for tx in range(tx0, tx1 + 1):
+        for ty in range(ty0, ty1 + 1):
+            chemin = os.path.join(cache, f"{tx}_{ty}.png")
+            if not os.path.exists(chemin):
+                url = ("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal"
+                       "&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&TILEMATRIXSET=PM&FORMAT=image/png"
+                       f"&TILEMATRIX={z}&TILEROW={ty}&TILECOL={tx}")
+                for essai in range(4):
+                    try:
+                        r = s.get(url, timeout=30)
+                        r.raise_for_status()
+                        break
+                    except requests.RequestException:
+                        if essai == 3:
+                            raise
+                os.makedirs(cache, exist_ok=True)
+                with open(chemin, "wb") as fh:
+                    fh.write(r.content)
+            mosaique.paste(Image.open(chemin).convert("RGB"), ((tx - tx0) * 256, (ty - ty0) * 256))
+    lon_o, lat_n = tuile_lonlat(tx0, ty0, z)
+    lon_e, lat_s = tuile_lonlat(tx1 + 1, ty1 + 1, z)
+    (ex0, ey0), (ex1, ey1) = km(lon_o, lat_s), km(lon_e, lat_n)
+    ax.imshow(mosaique, extent=(ex0, ex1, ey0, ey1), zorder=0.5, alpha=alpha, interpolation="lanczos")
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+
+
 def numeroter(geo):
     ordre = [k for k, _, _ in CATS]
     pts = [dict(f["properties"], lon=f["geometry"]["coordinates"][0], lat=f["geometry"]["coordinates"][1]) for f in geo["features"]]
@@ -155,7 +216,9 @@ def main():
             s.set_color(FILET); s.set_linewidth(0.6)
         return echelle
 
-    def fond(ax, etiquettes=True, taille_nom=6.0, obstacles=(), echelle=1.0):
+    def fond(ax, etiquettes=True, taille_nom=6.0, obstacles=(), echelle=1.0, zoom_plan=None):
+        if zoom_plan:
+            plan_ign(ax, zoom_plan)
         patches, couleurs = [], []
         for f in communes["features"]:
             g = shape(f["geometry"])
@@ -163,7 +226,8 @@ def main():
             for p in polys:
                 patches.append(Polygon([km(x, y) for x, y in p.exterior.coords], closed=True))
                 couleurs.append(EPCI_COUL[epci_de[f["properties"]["nom"]]])
-        ax.add_collection(PatchCollection(patches, facecolor=couleurs, edgecolor=TERRE_BORD, linewidth=0.7, zorder=1))
+        ax.add_collection(PatchCollection(patches, facecolor=couleurs, edgecolor=TERRE_BORD, linewidth=0.7, zorder=1,
+                                          alpha=0.45 if zoom_plan else 1.0))
         if etiquettes:
             for f in communes["features"]:
                 rp = shape(f["geometry"]).representative_point()
@@ -203,7 +267,7 @@ def main():
     ax = axe(MX, MY, MW, MH)
     ech = cadre_carte(ax, (55.205, 55.845), (-21.395, -20.862), MW, MH)
     hors = [p for p in pts if not p["encart"]]
-    fond(ax, obstacles=[(p["x"], p["y"]) for p in hors], echelle=ech)
+    fond(ax, obstacles=[(p["x"], p["y"]) for p in hors], echelle=ech, zoom_plan=12)
     for p in pts:
         if p["encart"]:
             ax.add_patch(Circle((p["x"], p["y"]), 0.55 / ech, color=COUL[p["categorie"]], zorder=4, lw=0))
@@ -226,7 +290,7 @@ def main():
         e = ENCARTS[k]
         axi = axe(x, y + 5, w, h - 5)
         ei = cadre_carte(axi, e["lon"], e["lat"], w, h - 5)
-        fond(axi, taille_nom=5.5, obstacles=[(p["x"], p["y"]) for p in pts if p["encart"] == k], echelle=ei)
+        fond(axi, taille_nom=5.5, obstacles=[(p["x"], p["y"]) for p in pts if p["encart"] == k], echelle=ei, zoom_plan=14)
         pastilles(axi, [p for p in pts if p["encart"] == k], ei)
         texte(x, y + 3.6, e["titre"], 7.5, poids="bold")
         xs = axi.get_xlim()[0] + 0.25 * (axi.get_xlim()[1] - axi.get_xlim()[0]) * 0.1
