@@ -226,6 +226,10 @@ Promise.all([
   }).addTo(carte);
   territoires.bringToBack();
   legendeTerr.addTo(carte);
+  // De près, la teinte des territoires gênerait la lecture du fond de plan : on l'atténue.
+  const opaciteTerr = () => carte.getZoom() >= 13 ? .05 : .16;
+  territoires.options.style = (f => ({color: "#fff", weight: 1.2, fillColor: EPCI_COULEURS[epciDe[f.properties.nom]] || "#888", fillOpacity: opaciteTerr()}));
+  carte.on("zoomend", () => territoires.setStyle(territoires.options.style));
 
   // Points superposés (même adresse) : léger décalage en cercle pour qu'ils restent cliquables.
   const vus = {};

@@ -1,14 +1,5 @@
 {
-  "fourrieres": [
-    {
-      "nom": "Fourrière CASUD",
-      "secteur": "Le Tampon, Saint-Joseph, Saint-Philippe, Entre-Deux",
-      "telephone": "0800 327 327 / 02 62 27 15 17",
-      "email": "contact@casud.re",
-      "web": "https://www.casud.re",
-      "notes": "Adresse non confirmée : non placée sur la carte"
-    }
-  ],
+  "fourrieres": [],
   "sterilisation": [
     {
       "nom": "CINOR",
@@ -92,7 +83,7 @@
         "Saint-Philippe",
         "Entre-Deux"
       ],
-      "fourriere": "Fourrière CASUD (adresse non confirmée) · 0800 327 327 / 02 62 27 15 17"
+      "fourriere": "Fourrière CASUD, chemin de la Bergerie, Bérive, Le Tampon (à côté du refuge Ti Lou) · 0800 327 327 / 02 62 27 15 17"
     }
   ],
   "associations": [

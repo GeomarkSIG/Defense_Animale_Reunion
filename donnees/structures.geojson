@@ -119,6 +119,29 @@
   {
    "type": "Feature",
    "properties": {
+    "categorie": "fourriere",
+    "nom": "Fourrière CASUD",
+    "adresse": "chemin de la Bergerie, Bérive",
+    "code_postal": "97430",
+    "commune": "Le Tampon",
+    "telephone": "0800 327 327 / 02 62 27 15 17",
+    "email": "contact@casud.re",
+    "web": "https://www.casud.re",
+    "notes": "Secteur Sud (Le Tampon, Saint-Joseph, Saint-Philippe, Entre-Deux). Sur le même site que le refuge Ti Lou",
+    "source": "CASUD / Koz'Animal / information locale",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.5493,
+     -21.280661
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
     "categorie": "refuge",
     "nom": "SPA de La Réunion – refuge Nord",
     "adresse": "110 rue André Lardy",
@@ -189,15 +212,15 @@
    "type": "Feature",
    "properties": {
     "categorie": "refuge",
-    "nom": "Refuge SPA du Tampon",
-    "adresse": "chemin de la Bergerie, Bérive",
+    "nom": "Refuge animalier du Tampon – association Ti Lou",
+    "adresse": "35 chemin de la Bergerie, Bérive",
     "code_postal": "97430",
     "commune": "Le Tampon",
     "telephone": "02 62 43 45 21",
     "email": "",
     "web": "",
-    "notes": "Possiblement fermé, à vérifier",
-    "source": "DAAF / APPAR",
+    "notes": "Géré par l'association Ti Lou, financé par la CASUD (50 box). Reçoit les animaux du Tampon, de Saint-Joseph, Saint-Philippe et l'Entre-Deux. Visites 14h–17h selon les annuaires. Téléphone : ancien numéro de la SPA du Tampon, à vérifier",
+    "source": "La 1ère / annuaires / CASUD",
     "approximatif": true
    },
    "geometry": {
