@@ -1,7 +1,9 @@
 # Défense animale à La Réunion
 
 Carte interactive des structures de protection animale de La Réunion : fourrières, refuges et SPA, dispensaires,
-cliniques et cabinets vétérinaires. Elle s'accompagne d'un annuaire des associations de sauvetage et des contacts utiles.
+cliniques et cabinets vétérinaires. Un calque colore les territoires des 5 intercommunalités : un clic sur une commune
+affiche la campagne de stérilisation à contacter, la fourrière du secteur et les associations qui y ont leur siège. La
+carte s'accompagne d'un annuaire des associations de sauvetage et relais, et des contacts utiles.
 
 **Carte :** https://geomarksig.github.io/Defense_Animale_Reunion/ (une fois GitHub Pages activé)
 
@@ -35,6 +37,7 @@ le navigateur bloque alors le chargement des données.
 - Préfecture de La Réunion : liste 2023 des associations de protection animale, campagnes de stérilisation (mise à jour 25/11/2025)
 - Ordre national des vétérinaires : annuaire « soigner mon animal », département 974
 - Intercommunalités : TCO, CINOR, CIREST, CIVIS, CASUD
+- Commune du siège des associations : Répertoire national des associations via l'annuaire des entreprises (recherche-entreprises.api.gouv.fr), net1901.org. Seule la commune est affichée, pas l'adresse, car le siège est souvent un domicile.
 - APPAR, Koz'Animal, DAAF de La Réunion (guide des maires sur l'errance animale)
 - Géocodage : Base Adresse Nationale (Géoplateforme IGN) · Fond de carte : IGN, OpenStreetMap
 

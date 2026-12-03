@@ -64,6 +64,15 @@ footer a{color:var(--doux)}
 .leaflet-popup-content a{color:#0b7285}
 .marqueur{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .marqueur.gros{width:20px;height:20px}
+.filtre.large{grid-column:span 2}
+.carre{width:12px;height:12px;border-radius:3px;flex:none;background:linear-gradient(135deg,#e8590c 0 25%,#2f9e44 25% 50%,#1971c2 50% 75%,#9c36b5 75%)}
+.leaflet-control.btn-assos{background:var(--panneau);color:var(--encre);border:1px solid var(--trait);border-radius:8px;
+  padding:7px 11px;font:600 .82rem system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.leaflet-control.btn-assos:hover{border-color:var(--accent)}
+.leaflet-control.legende-terr{background:var(--panneau);color:var(--encre);border-radius:8px;padding:7px 10px;
+  font:.75rem system-ui,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.25);line-height:1.6}
+.legende-terr i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;opacity:.85}
+.leaflet-popup-content ul{margin:4px 0 0;padding-left:16px}
 #bascule{display:none}
 @media (max-width:760px){
   #app{flex-direction:column-reverse}
@@ -72,6 +81,7 @@ footer a{color:var(--doux)}
   #panneau.replie .filtres,#panneau.replie .recherche,#panneau.replie .onglets,#panneau.replie #liste,#panneau.replie footer{display:none}
   #carte{height:54%}
   footer{display:none}
+  .leaflet-control.legende-terr{display:none}
   .sous{display:none}
   .filtres{padding:8px 16px}
   .filtre{padding:4px 8px}
@@ -116,6 +126,7 @@ const CATS = {
   dispensaire: {lib: "Dispensaires",  un: "Dispensaire",      couleur: "--dispensaire", gros: true},
   veterinaire: {lib: "Vétérinaires",  un: "Vétérinaire",      couleur: "--veterinaire", gros: false},
 };
+const EPCI_COULEURS = {CINOR: "#9c36b5", TCO: "#e8590c", CIVIS: "#2f9e44", CIREST: "#1971c2", CASUD: "#c2255c"};
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -155,7 +166,29 @@ L.control.layers(fonds, null, {position: "topright"}).addTo(carte);
 L.control.scale({imperial: false}).addTo(carte);
 
 const couches = {}, marqueurs = [];
-let structures = [], annexes = {}, onglet = "carte";
+let structures = [], annexes = {}, onglet = "carte", territoires = null;
+
+const legendeTerr = L.control({position: "bottomright"});
+legendeTerr.onAdd = () => {
+  const d = L.DomUtil.create("div", "legende-terr");
+  d.innerHTML = "<b>Stérilisation : cliquez sur une commune</b><br>" +
+    Object.entries(EPCI_COULEURS).map(([k, c]) => `<i style="background:${c}"></i>${k}`).join("<br>");
+  return d;
+};
+const boutonAssos = L.control({position: "bottomleft"});
+boutonAssos.onAdd = () => {
+  const b = L.DomUtil.create("button", "btn-assos");
+  b.type = "button";
+  b.textContent = "Associations et relais (sans local) →";
+  L.DomEvent.disableClickPropagation(b);
+  b.addEventListener("click", () => {
+    choisirOnglet("assos");
+    if(matchMedia("(max-width:760px)").matches) replier(false);
+    document.getElementById("liste").scrollTop = 0;
+  });
+  return b;
+};
+boutonAssos.addTo(carte);
 
 function icone(cat){
   const c = CATS[cat];
@@ -169,8 +202,30 @@ Promise.all([
   fetch("donnees/sans_adresse.json").then(r => r.json()),
 ]).then(([geo, communes, sans]) => {
   annexes = sans;
-  L.geoJSON(communes, {interactive: false,
-    style: {color: css("--accent"), weight: 1, opacity: .45, fillOpacity: .03}}).addTo(carte);
+
+  // Territoires des campagnes de stérilisation : une couleur par intercommunalité, fiche au clic sur une commune.
+  const epciDe = {}, campagne = {};
+  sans.sterilisation.forEach(s => { campagne[s.epci] = s; s.communes.forEach(c => epciDe[c] = s.epci); });
+  const assosDe = {};
+  sans.associations.forEach(a => { if(a.commune) (assosDe[a.commune] = assosDe[a.commune] || []).push(a.nom); });
+  territoires = L.geoJSON(communes, {
+    style: f => ({color: "#fff", weight: 1.2, fillColor: EPCI_COULEURS[epciDe[f.properties.nom]] || "#888", fillOpacity: .16}),
+    onEachFeature: (f, couche) => {
+      const nom = f.properties.nom, s = campagne[epciDe[nom]];
+      const assos = assosDe[nom] || [];
+      couche.bindPopup(`<div class="cat" style="color:${EPCI_COULEURS[s.epci]}">${esc(s.epci)} · ${esc(s.nom_long)}</div>` +
+        `<h3>${esc(nom)}</h3>` +
+        `<b>Campagne de stérilisation</b> (foyers modestes)<br>☎ ${tel(s.telephone)}` +
+        (s.horaires ? `<br>${esc(s.horaires)}` : "") + (s.web ? `<br>🔗 ${lien(s.web)}` : "") +
+        `<br><br><b>Fourrière du secteur</b><br>${esc(s.fourriere)}` +
+        (assos.length ? `<br><br><b>Associations dont le siège est ici</b><ul>${assos.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""),
+        {maxWidth: 300});
+      couche.on("mouseover", () => couche.setStyle({fillOpacity: .32}));
+      couche.on("mouseout", () => territoires.resetStyle(couche));
+    }
+  }).addTo(carte);
+  territoires.bringToBack();
+  legendeTerr.addTo(carte);
 
   // Points superposés (même adresse) : léger décalage en cercle pour qu'ils restent cliquables.
   const vus = {};
@@ -208,8 +263,14 @@ function construireFiltres(){
     const nb = structures.filter(s => s.categorie === k).length;
     return `<label class="filtre"><input type="checkbox" data-cat="${k}" checked>
       <span class="pastille" style="background:${css(c.couleur)}"></span>${c.lib}<span class="nb">${nb}</span></label>`;
-  }).join("");
+  }).join("") + `<label class="filtre large"><input type="checkbox" data-terr checked>
+      <span class="carre"></span>Territoires des campagnes de stérilisation<span class="nb">5</span></label>`;
   el.addEventListener("change", e => {
+    if(e.target.hasAttribute("data-terr")){
+      if(e.target.checked){ territoires.addTo(carte); territoires.bringToBack(); legendeTerr.addTo(carte); }
+      else { carte.removeLayer(territoires); legendeTerr.remove(); }
+      return;
+    }
     const k = e.target.dataset.cat;
     e.target.checked ? couches[k].addTo(carte) : carte.removeLayer(couches[k]);
     afficher();
@@ -239,10 +300,11 @@ function afficher(){
          ["Contacts utiles", annexes.contacts_utiles],
          ["Sources", [{nom: "D'où viennent les données", notes: document.querySelector("footer").textContent.trim().replace(/\s+/g, " ")}]]];
     el.innerHTML = blocs.map(([titre, items]) => {
-      const f = (items || []).filter(a => !q || norm(`${a.nom} ${a.secteur || ""}`).includes(q));
+      const f = (items || []).filter(a => !q || norm(`${a.nom} ${a.secteur || ""} ${a.commune || ""}`).includes(q));
       if(!f.length) return "";
       return `<div class="groupe">${titre} (${f.length})</div>` + f.map(a => `<div class="carte-info"><b>${esc(a.nom)}</b>` +
-        [a.secteur && esc(a.secteur), a.horaires && esc(a.horaires), a.telephone && "☎ " + tel(a.telephone),
+        [a.commune && `📍 Siège : ${esc(a.commune)} <span style="color:var(--doux)">(${esc(a.source_commune)})</span>`,
+         a.secteur && esc(a.secteur), a.horaires && esc(a.horaires), a.telephone && "☎ " + tel(a.telephone),
          a.email && `✉ <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`, a.web && "🔗 " + lien(a.web),
          a.notes && `<i>${esc(a.notes)}</i>`].filter(Boolean).join("<br>") + `</div>`).join("");
     }).join("") || `<div class="carte-info">Aucun résultat.</div>`;
@@ -258,10 +320,11 @@ document.getElementById("liste").addEventListener("click", e => {
 });
 document.getElementById("liste").addEventListener("keydown", e => { if(e.key === "Enter") e.target.click(); });
 document.getElementById("q").addEventListener("input", afficher);
-document.querySelectorAll(".onglets button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".onglets button").forEach(x => x.setAttribute("aria-selected", x === b));
-  onglet = b.dataset.onglet; afficher();
-}));
+function choisirOnglet(nom){
+  document.querySelectorAll(".onglets button").forEach(x => x.setAttribute("aria-selected", x.dataset.onglet === nom));
+  onglet = nom; afficher();
+}
+document.querySelectorAll(".onglets button").forEach(b => b.addEventListener("click", () => choisirOnglet(b.dataset.onglet)));
 function replier(oui){
   const p = document.getElementById("panneau"), b = document.getElementById("bascule");
   p.classList.toggle("replie", oui);
