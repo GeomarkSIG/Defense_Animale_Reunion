@@ -263,7 +263,7 @@ def main():
     fig.add_artist(Rectangle((10, HAUT - 27), LARG - 20, 0.35, transform=mm, color=FILET))
 
     # ---------- Carte principale ----------
-    MX, MY, MW, MH = 10, 31, 228, 186
+    MX, MY, MW, MH = 10, 31, 212, 186
     ax = axe(MX, MY, MW, MH)
     ech = cadre_carte(ax, (55.205, 55.845), (-21.395, -20.862), MW, MH)
     hors = [p for p in pts if not p["encart"]]
@@ -285,7 +285,7 @@ def main():
     ax.text(xn, yn + 5.6, "N", fontsize=9, fontweight="bold", ha="center", va="bottom", color=ENCRE, zorder=8)
 
     # ---------- Encarts ----------
-    places = {"A": (10, 221, 132, 68), "B": (146, 221, 92, 68)}
+    places = {"A": (10, 221, 124, 68), "B": (138, 221, 84, 68)}
     for k, (x, y, w, h) in places.items():
         e = ENCARTS[k]
         axi = axe(x, y + 5, w, h - 5)
@@ -299,7 +299,7 @@ def main():
         axi.text(xs + .8, ys + 0.15, "1 km", fontsize=5.5, ha="center", va="bottom", color=ENCRE, zorder=8)
 
     # ---------- Colonne de droite : légendes ----------
-    CX, CW = 247, 163
+    CX, CW = 230, 180
     y = 34
     texte(CX, y, "Structures numérotées sur la carte", 10, poids="bold")
     y += 5
@@ -310,7 +310,7 @@ def main():
         t = texte(xl + 4.2, y + 0.2, f"{lib} ({n})", 7.2)
         xl += 4.2 + len(f"{lib} ({n})") * 1.45 + 5
     y += 4.5
-    col_w, lh, taille_l = CW / 2, 2.62, 5.6
+    col_w, lh, taille_l = CW / 2, 2.4, 5.4
     moitie = math.ceil(len(pts) / 2)
     for i, p in enumerate(pts):
         cx_ = CX + (0 if i < moitie else col_w)
@@ -318,11 +318,11 @@ def main():
         fig.add_artist(Circle((cx_ + 1.25, HAUT - (cy_ + 0.98)), 1.22, transform=mm, color=COUL[p["categorie"]]))
         texte(cx_ + 1.25, cy_ + 1.0, str(p["n"]), 3.9, "white", "bold", ha="center", va="center")
         ligne = f"{court(p['nom'])} – {p['commune']}"
-        if len(ligne) > 52:
-            ligne = ligne[:51] + "…"
+        if len(ligne) > 60:
+            ligne = ligne[:59] + "…"
         texte(cx_ + 3.4, cy_ + 1.55, ligne, taille_l)
         texte(cx_ + col_w - 2, cy_ + 1.55, tel1(p["telephone"]), taille_l, DOUX, ha="right")
-    y += moitie * lh + 4
+    y += moitie * lh + 3.5
 
     # Campagnes de stérilisation
     fig.add_artist(Rectangle((CX, HAUT - y - 0.3), CW - 2, 0.3, transform=mm, color=FILET))
@@ -336,40 +336,39 @@ def main():
         fig.add_artist(Rectangle((CX, HAUT - (y + 2.0)), 2.6, 2.6, transform=mm, color=EPCI_COUL[s["epci"]], ec=EPCI_FONCE[s["epci"]], lw=0.5))
         texte(CX + 4, y + 1.6, f"{s['epci']}  {s['telephone']}", 6.2, EPCI_FONCE[s["epci"]], "bold")
         texte(CX + 34, y + 1.6, s["resume"], 5.6)
-        y += 2.95
-    y += 2.5
+        y += 2.8
+    y += 2.2
 
-    # Associations
+    # Associations et relais : nom + téléphone, puis mail ou page web en entier
     fig.add_artist(Rectangle((CX, HAUT - y - 0.3), CW - 2, 0.3, transform=mm, color=FILET))
     y += 4.2
     assos = sans["associations"]
-    texte(CX, y, f"Associations de sauvetage et relais sans local public ({len(assos)})", 8.2, poids="bold")
-    texte(CX + CW - 2, y, "(commune du siège quand elle est connue)", 5.6, DOUX, ha="right")
-    y += 3.6
-    ncol, aw, alh = 3, (CW - 2) / 3, 2.42
-    par_col = math.ceil(len(assos) / ncol)
-    for i, a in enumerate(assos):
+    entrees = [dict(a) for a in assos] + [dict(r, hors_ile=True) for r in sans["relais_hors_ile"]]
+    texte(CX, y, f"Associations de sauvetage et relais sans local public ({len(entrees)})", 8.2, poids="bold")
+    texte(CX + CW - 2, y, "(commune du siège quand elle est connue)", 5.4, DOUX, ha="right")
+    y += 3.4
+    ncol, aw, rang_h = 3, (CW - 2) / 3, 4.0
+    par_col = math.ceil(len(entrees) / ncol)
+    for i, a in enumerate(entrees):
         cx_ = CX + (i // par_col) * aw
-        cy_ = y + (i % par_col) * alh
+        cy_ = y + (i % par_col) * rang_h
         nom = a["nom"].split(" – ")[0]
-        contact = tel1(a.get("telephone")) or a.get("email") or "Facebook"
-        if a.get("commune"):
-            nom += f" ({a['commune']})"
-        if len(nom) > 30:
-            nom = nom[:29] + "…"
-        texte(cx_, cy_, nom, 5.2, poids="bold")
-        c = contact if len(contact) <= 25 else contact[:24] + "…"
-        texte(cx_ + aw - 1.5, cy_, c, 5.0, DOUX, ha="right")
-    y += par_col * alh + 1.2
-    relais = ", ".join(r["nom"] for r in sans["relais_hors_ile"])
-    texte(CX, y, f"Relais basés hors de l'île : {relais}.", 5.3, DOUX)
-    y += 4
+        suffixe = " (hors île)" if a.get("hors_ile") else (f" ({a['commune']})" if a.get("commune") else "")
+        if len(nom + suffixe) <= 50:
+            nom += suffixe
+        texte(cx_, cy_, nom, 5.0, poids="bold")
+        # 2e ligne : téléphone puis mail (ou page web), en entier
+        web = (a.get("web") or "").replace("https://", "").replace("http://", "").replace("www.", "").rstrip("/")
+        contact = " · ".join(x for x in (tel1(a.get("telephone")), a.get("email") or web) if x)
+        if contact:
+            texte(cx_, cy_ + 1.95, contact, 4.75, DOUX)
+    y += par_col * rang_h + 1.0
 
     # Contacts utiles
     fig.add_artist(Rectangle((CX, HAUT - y - 0.3), CW - 2, 0.3, transform=mm, color=FILET))
-    y += 4.2
+    y += 3.8
     texte(CX, y, "Contacts utiles", 8.2, poids="bold")
-    y += 3.4
+    y += 3.2
     lignes = [
         "Maltraitance : DAAF de La Réunion 02 62 30 89 89 · Animal perdu ou trouvé : vérifier la puce sur i-cad.fr, groupe Facebook « Pattes en Cavale 974 »",
         "Vétérinaires à domicile : " + " · ".join(f"{v['nom']} {v['telephone']}" for v in sans["veterinaires_mobiles"]),
@@ -377,36 +376,32 @@ def main():
     ]
     for l in lignes:
         texte(CX, y, l, 5.5)
-        y += 2.8
+        y += 2.6
 
-    # QR code et sources (bas de colonne)
+    # Bandeau bas : QR code à droite ; Geomark, lien et sources à gauche
+    print("bas du contenu (mm depuis le haut) :", round(y, 1))
     qr = segno.make(URL, error="m")
     mat = [list(r) for r in qr.matrix]
-    taille_qr, n_mod = 30.0, len(mat)
-    qx, qy = CX + CW - 2 - taille_qr, 9.0  # coin bas-gauche, en mm depuis le bas de la page
+    taille_qr, n_mod = 25.0, len(mat)
+    qx, qy = CX + CW - 2 - taille_qr, 8.0  # coin bas-gauche, en mm depuis le bas de la page
     m = taille_qr / n_mod
     for i, rang in enumerate(mat):
         for j, v in enumerate(rang):
             if v:
                 fig.add_artist(Rectangle((qx + j * m, qy + (n_mod - 1 - i) * m), m * 1.02, m * 1.02, transform=mm, color=ENCRE, lw=0))
-    yb = HAUT - qy - taille_qr + 3
-    texte(CX, yb, "Carte interactive, itinéraires et mises à jour :", 7.6, poids="bold")
-    texte(CX, yb + 4, URL, 7.0, EPCI_FONCE["CIREST"])
-    texte(CX, yb + 8.5, "Scannez le QR code pour ouvrir la carte sur votre téléphone : fiches détaillées,", 5.8, DOUX)
-    texte(CX, yb + 11.3, "bouton « Y aller » vers Google Maps, conditions de chaque campagne de stérilisation.", 5.8, DOUX)
-    texte(CX, yb + 17, "Sources : Préfecture de La Réunion (associations 2023, stérilisation), Ordre des vétérinaires,", 5.0, DOUX)
-    texte(CX, yb + 19.4, "intercommunalités (TCO, CINOR, CIREST, CIVIS, CASUD), RNA. Adresses : BAN. Contours : IGN / geo.api.gouv.fr.", 5.0, DOUX)
-    texte(CX, yb + 21.8, "Positions parfois approximatives. Données : Licence Ouverte 2.0 · Carte : CC BY 4.0.", 5.0, DOUX)
-
-    # Bloc Geomark (au-dessus du QR code)
-    gy = yb - 22
-    fig.add_artist(Rectangle((CX, HAUT - gy - 15.5), CW - 2, 15.5, transform=mm, facecolor="#eef6f7", edgecolor="#0b7285", lw=0.6))
-    fig.add_artist(Rectangle((CX + 2.5, HAUT - gy - 13), 10.5, 10.5, transform=mm, color="#0b7285"))
-    texte(CX + 7.75, gy + 8.6, "G", 15, "white", "bold", ha="center")
-    texte(CX + 16, gy + 5.4, "Conception et réalisation : Geomark SIG Solutions", 8.0, "#0b7285", "bold")
-    texte(CX + 16, gy + 9.0, "Robin Maume, géomaticien · geomark-sig.fr · contact@geomark-sig.fr", 6.6)
-    texte(CX + 16, gy + 12.4, "Carte collaborative en données ouvertes : signalez un ajout, une correction ou un retrait à contact@geomark-sig.fr.",
-          5.6, DOUX)
+    haut_bande = HAUT - qy - taille_qr  # y (depuis le haut) du sommet du QR code
+    lw = CW - 2 - taille_qr - 4
+    gy = haut_bande
+    fig.add_artist(Rectangle((CX, HAUT - gy - 11.5), lw, 11.5, transform=mm, facecolor="#eef6f7", edgecolor="#0b7285", lw=0.6))
+    fig.add_artist(Rectangle((CX + 1.8, HAUT - gy - 9.8), 8, 8, transform=mm, color="#0b7285"))
+    texte(CX + 5.8, gy + 7.6, "G", 12, "white", "bold", ha="center")
+    texte(CX + 12.5, gy + 4.0, "Conception et réalisation : Geomark SIG Solutions", 7.4, "#0b7285", "bold")
+    texte(CX + 12.5, gy + 7.0, "Robin Maume, géomaticien · geomark-sig.fr · contact@geomark-sig.fr", 6.0)
+    texte(CX + 12.5, gy + 9.9, "Ajout, correction ou retrait d'une structure : contact@geomark-sig.fr", 5.4, DOUX)
+    texte(CX, gy + 15.6, "Carte interactive (itinéraires, horaires, conditions de stérilisation) :", 6.6, poids="bold")
+    texte(CX, gy + 19.0, URL, 6.8, EPCI_FONCE["CIREST"])
+    texte(CX, gy + 22.2, "Sources : Préfecture de La Réunion, Ordre des vétérinaires, intercommunalités, RNA, BAN, IGN.", 4.9, DOUX)
+    texte(CX, gy + 24.6, "Données : Licence Ouverte 2.0 · Carte : CC BY 4.0 · Emplacements parfois indicatifs.", 4.9, DOUX)
 
     sortie = os.path.join(RACINE, "sorties")
     os.makedirs(sortie, exist_ok=True)

@@ -483,7 +483,8 @@
   "veterinaires_mobiles": [
     {
       "nom": "Vetodom Sud Réunion",
-      "telephone": "06 93 53 60 40"
+      "telephone": "06 93 53 60 40",
+      "email": "vetodomsudreunion@gmail.com"
     },
     {
       "nom": "Endemium",
