@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Carte imprimable A3 (paysage) : points numérotés, encarts Nord et Sud, listes en légende, QR code.
+
+Usage : python carte_a3.py <dossier projet>
+Sorties : sorties/carte_A3_defense_animale_reunion.pdf (vectoriel, pour l'impression) et .png (300 dpi).
+Le QR code utilise segno, installé dans <projet>/.lib (pip install --target .lib segno).
+"""
+import json
+import math
+import os
+import sys
+
+RACINE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
+sys.path.insert(0, os.path.join(RACINE, ".lib"))
+
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import segno  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
+from matplotlib.collections import PatchCollection  # noqa: E402
+from matplotlib.patches import Circle, Polygon, Rectangle  # noqa: E402
+from matplotlib.transforms import Affine2D  # noqa: E402
+from shapely.geometry import shape  # noqa: E402
+
+URL = "https://geomarksig.github.io/Defense_Animale_Reunion/"
+LARG, HAUT = 420.0, 297.0  # mm, A3 paysage
+LON0, LAT0 = 55.53, -21.12
+KX = 111.320 * math.cos(math.radians(LAT0))  # km par degré
+KY = 110.574
+
+MER, TERRE_BORD, ENCRE, DOUX, FILET = "#dcecf5", "#ffffff", "#1f2a33", "#5f6b76", "#c9c3b8"
+CATS = [  # clé, couleur, libellé
+    ("fourriere", "#d9480f", "Fourrières"),
+    ("refuge", "#2b8a3e", "Refuges et SPA"),
+    ("dispensaire", "#7048e8", "Dispensaire"),
+    ("veterinaire", "#1c7ed6", "Vétérinaires"),
+]
+COUL = {k: c for k, c, _ in CATS}
+EPCI_COUL = {"CINOR": "#e9d6f2", "TCO": "#fde0cc", "CIVIS": "#d6efd9", "CIREST": "#d3e4f5", "CASUD": "#f6d3df"}
+EPCI_FONCE = {"CINOR": "#9c36b5", "TCO": "#e8590c", "CIVIS": "#2f9e44", "CIREST": "#1971c2", "CASUD": "#c2255c"}
+
+ENCARTS = {  # zone dense -> encart (bornes lon/lat)
+    "A": {"titre": "A · Saint-Denis – Sainte-Marie", "lon": (55.415, 55.545), "lat": (-20.922, -20.864)},
+    "B": {"titre": "B · Saint-Pierre – Le Tampon", "lon": (55.398, 55.545), "lat": (-21.352, -21.258)},
+}
+
+
+def police():
+    noms = {f.name for f in font_manager.fontManager.ttflist}
+    for n in ("Segoe UI", "Calibri", "Arial"):
+        if n in noms:
+            return n
+    return "DejaVu Sans"
+
+
+def km(lon, lat):
+    return (lon - LON0) * KX, (lat - LAT0) * KY
+
+
+def court(nom):
+    for a, b in (("Clinique vétérinaire", "Clinique"), ("Cabinet vétérinaire", "Cabinet"),
+                 ("Fourrière intercommunale", "Fourrière"), ("Futur Centre animalier intercommunal Ouest", "Futur centre animalier Ouest"),
+                 ("SPA de La Réunion – ", "SPA Réunion – "), ("dispensaire de stérilisation", "dispensaire"),
+                 ("Refuge animalier du Tampon – association Ti Lou", "Refuge animalier Ti Lou")):
+        nom = nom.replace(a, b)
+    return nom
+
+
+def tel1(t):
+    return (t or "").split("/")[0].strip()
+
+
+def charger():
+    d = os.path.join(RACINE, "donnees")
+    with open(os.path.join(d, "structures.geojson"), encoding="utf-8") as fh:
+        geo = json.load(fh)
+    with open(os.path.join(d, "sans_adresse.json"), encoding="utf-8") as fh:
+        sans = json.load(fh)
+    with open(os.path.join(d, "communes_974.geojson"), encoding="utf-8") as fh:
+        communes = json.load(fh)
+    return geo, sans, communes
+
+
+def numeroter(geo):
+    ordre = [k for k, _, _ in CATS]
+    pts = [dict(f["properties"], lon=f["geometry"]["coordinates"][0], lat=f["geometry"]["coordinates"][1]) for f in geo["features"]]
+    pts.sort(key=lambda p: (ordre.index(p["categorie"]), p["commune"], p["nom"]))
+    for i, p in enumerate(pts, 1):
+        p["n"] = i
+        p["x"], p["y"] = km(p["lon"], p["lat"])
+        p["encart"] = next((k for k, e in ENCARTS.items()
+                            if e["lon"][0] <= p["lon"] <= e["lon"][1] and e["lat"][0] <= p["lat"] <= e["lat"][1]), None)
+    return pts
+
+
+def ecarter(pts, rayon, iterations=400):
+    """Repousse les pastilles qui se chevauchent ; chaque pastille reste attirée par son point réel."""
+    pos = [[p["x"], p["y"]] for p in pts]
+    for _ in range(iterations):
+        bouge = False
+        for i in range(len(pos)):
+            for j in range(i + 1, len(pos)):
+                dx, dy = pos[j][0] - pos[i][0], pos[j][1] - pos[i][1]
+                d = math.hypot(dx, dy)
+                mini = 2 * rayon * 1.08
+                if d < mini:
+                    if d < 1e-9:
+                        a = (i * 2.399963) % (2 * math.pi)
+                        dx, dy, d = math.cos(a), math.sin(a), 1.0
+                    pousse = (mini - d) / 2
+                    ux, uy = dx / d, dy / d
+                    pos[i][0] -= ux * pousse; pos[i][1] -= uy * pousse
+                    pos[j][0] += ux * pousse; pos[j][1] += uy * pousse
+                    bouge = True
+        for k, p in enumerate(pts):  # rappel doux vers le point réel
+            pos[k][0] += (p["x"] - pos[k][0]) * 0.02
+            pos[k][1] += (p["y"] - pos[k][1]) * 0.02
+        if not bouge:
+            break
+    return pos
+
+
+def main():
+    geo, sans, communes = charger()
+    pts = numeroter(geo)
+    epci_de = {c: s["epci"] for s in sans["sterilisation"] for c in s["communes"]}
+    F = police()
+    plt.rcParams["font.family"] = F
+
+    fig = plt.figure(figsize=(LARG / 25.4, HAUT / 25.4))
+    fig.patch.set_facecolor("white")
+    mm = Affine2D().scale(1 / 25.4) + fig.dpi_scale_trans  # repère figure en mm, origine en bas à gauche
+
+    def texte(x, y_haut, s, taille, couleur=ENCRE, poids="normal", ha="left", va="baseline", **kw):
+        return fig.text(x, HAUT - y_haut, s, transform=mm, fontsize=taille, color=couleur, fontweight=poids,
+                        ha=ha, va=va, **kw)
+
+    def axe(x, y_haut, w, h):
+        return fig.add_axes([x / LARG, (HAUT - y_haut - h) / HAUT, w / LARG, h / HAUT])
+
+    def cadre_carte(ax, lon, lat, box_w, box_h):
+        """Fixe des limites à échelle égale couvrant lon/lat dans une boîte box_w × box_h mm ; renvoie mm par km."""
+        (x0, y0), (x1, y1) = km(lon[0], lat[0]), km(lon[1], lat[1])
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        echelle = min(box_w / (x1 - x0), box_h / (y1 - y0))
+        demi_w, demi_h = box_w / echelle / 2, box_h / echelle / 2
+        ax.set_xlim(cx - demi_w, cx + demi_w)
+        ax.set_ylim(cy - demi_h, cy + demi_h)
+        ax.set_aspect("equal")
+        ax.set_facecolor(MER)
+        ax.set_xticks([]); ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_color(FILET); s.set_linewidth(0.6)
+        return echelle
+
+    def fond(ax, etiquettes=True, taille_nom=6.0, obstacles=(), echelle=1.0):
+        patches, couleurs = [], []
+        for f in communes["features"]:
+            g = shape(f["geometry"])
+            polys = [g] if g.geom_type == "Polygon" else list(g.geoms)
+            for p in polys:
+                patches.append(Polygon([km(x, y) for x, y in p.exterior.coords], closed=True))
+                couleurs.append(EPCI_COUL[epci_de[f["properties"]["nom"]]])
+        ax.add_collection(PatchCollection(patches, facecolor=couleurs, edgecolor=TERRE_BORD, linewidth=0.7, zorder=1))
+        if etiquettes:
+            for f in communes["features"]:
+                rp = shape(f["geometry"]).representative_point()
+                x, y = km(rp.x, rp.y)
+                nom = f["properties"]["nom"].upper()
+                demi_l = len(nom) * taille_nom * 0.36 * 0.3528 / 2 / echelle  # demi-largeur approx. du libellé (km)
+                demi_h = 3.2 / echelle
+                for _ in range(6):  # décale le nom de commune s'il recouvre une pastille
+                    if not any(abs(ox - x) < demi_l and abs(oy - y) < demi_h for ox, oy in obstacles):
+                        break
+                    y -= 2 * demi_h
+                if ax.get_xlim()[0] < x < ax.get_xlim()[1] and ax.get_ylim()[0] < y < ax.get_ylim()[1]:
+                    ax.text(x, y, f["properties"]["nom"].upper(), fontsize=taille_nom, color="#7d756a", ha="center",
+                            va="center", zorder=2, fontweight="bold", alpha=.75)
+
+    def pastilles(ax, liste, echelle, r_mm=1.75, taille=4.6):
+        r = r_mm / echelle
+        pos = ecarter(liste, r)
+        for p, (px, py) in zip(liste, pos):
+            if math.hypot(px - p["x"], py - p["y"]) > r * 0.9:
+                ax.plot([p["x"], px], [p["y"], py], color="#444", lw=0.35, zorder=4)
+                ax.add_patch(Circle((p["x"], p["y"]), r * 0.28, color="#333", zorder=4))
+            ax.add_patch(Circle((px, py), r, facecolor=COUL[p["categorie"]], edgecolor="white", lw=0.6, zorder=5))
+            ax.text(px, py - r * 0.04, str(p["n"]), fontsize=taille, color="white", fontweight="bold",
+                    ha="center", va="center", zorder=6)
+
+    # ---------- Bandeau de titre ----------
+    texte(10, 15, "Défense animale à La Réunion", 22, poids="bold")
+    texte(10, 22.5, "Fourrières, refuges, dispensaire et vétérinaires · campagnes de stérilisation · associations "
+          "de protection animale", 9.5, DOUX)
+    texte(LARG - 10, 15, "Décembre 2026", 9.5, DOUX, ha="right")
+    texte(LARG - 10, 21.5, "Liste non exhaustive : appelez avant de vous déplacer", 8, DOUX, ha="right")
+    fig.add_artist(Rectangle((10, HAUT - 27), LARG - 20, 0.35, transform=mm, color=FILET))
+
+    # ---------- Carte principale ----------
+    MX, MY, MW, MH = 10, 31, 228, 186
+    ax = axe(MX, MY, MW, MH)
+    ech = cadre_carte(ax, (55.205, 55.845), (-21.395, -20.862), MW, MH)
+    hors = [p for p in pts if not p["encart"]]
+    fond(ax, obstacles=[(p["x"], p["y"]) for p in hors], echelle=ech)
+    for p in pts:
+        if p["encart"]:
+            ax.add_patch(Circle((p["x"], p["y"]), 0.55 / ech, color=COUL[p["categorie"]], zorder=4, lw=0))
+    for k, e in ENCARTS.items():
+        (x0, y0), (x1, y1) = km(e["lon"][0], e["lat"][0]), km(e["lon"][1], e["lat"][1])
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=ENCRE, lw=0.8, ls=(0, (3, 1.5)), zorder=7))
+        ax.text(x0, y1 + 0.5, f"Encart {k}", fontsize=7, fontweight="bold", color=ENCRE, va="bottom", zorder=7)
+    pastilles(ax, hors, ech)
+    # échelle et nord
+    xs, ys = ax.get_xlim()[0] + 4, ax.get_ylim()[0] + 3
+    ax.plot([xs, xs + 10], [ys, ys], color=ENCRE, lw=1.4, solid_capstyle="butt", zorder=8)
+    ax.text(xs + 5, ys + 0.8, "10 km", fontsize=6.5, ha="center", va="bottom", color=ENCRE, zorder=8)
+    xn, yn = ax.get_xlim()[1] - 5, ax.get_ylim()[1] - 9
+    ax.annotate("", xy=(xn, yn + 5), xytext=(xn, yn), arrowprops=dict(arrowstyle="-|>", color=ENCRE, lw=1.2), zorder=8)
+    ax.text(xn, yn + 5.6, "N", fontsize=9, fontweight="bold", ha="center", va="bottom", color=ENCRE, zorder=8)
+
+    # ---------- Encarts ----------
+    places = {"A": (10, 221, 132, 68), "B": (146, 221, 92, 68)}
+    for k, (x, y, w, h) in places.items():
+        e = ENCARTS[k]
+        axi = axe(x, y + 5, w, h - 5)
+        ei = cadre_carte(axi, e["lon"], e["lat"], w, h - 5)
+        fond(axi, taille_nom=5.5, obstacles=[(p["x"], p["y"]) for p in pts if p["encart"] == k], echelle=ei)
+        pastilles(axi, [p for p in pts if p["encart"] == k], ei)
+        texte(x, y + 3.6, e["titre"], 7.5, poids="bold")
+        xs = axi.get_xlim()[0] + 0.25 * (axi.get_xlim()[1] - axi.get_xlim()[0]) * 0.1
+        ys = axi.get_ylim()[0] + 0.8
+        axi.plot([xs + .3, xs + 1.3], [ys, ys], color=ENCRE, lw=1.2, solid_capstyle="butt", zorder=8)
+        axi.text(xs + .8, ys + 0.15, "1 km", fontsize=5.5, ha="center", va="bottom", color=ENCRE, zorder=8)
+
+    # ---------- Colonne de droite : légendes ----------
+    CX, CW = 247, 163
+    y = 34
+    texte(CX, y, "Structures numérotées sur la carte", 10, poids="bold")
+    y += 5
+    xl = CX
+    for k, c, lib in CATS:
+        fig.add_artist(Circle((xl + 1.6, HAUT - (y - 0.95)), 1.6, transform=mm, color=c))
+        n = sum(1 for p in pts if p["categorie"] == k)
+        t = texte(xl + 4.2, y + 0.2, f"{lib} ({n})", 7.2)
+        xl += 4.2 + len(f"{lib} ({n})") * 1.45 + 5
+    y += 4.5
+    col_w, lh, taille_l = CW / 2, 2.62, 5.6
+    moitie = math.ceil(len(pts) / 2)
+    for i, p in enumerate(pts):
+        cx_ = CX + (0 if i < moitie else col_w)
+        cy_ = y + (i if i < moitie else i - moitie) * lh
+        fig.add_artist(Circle((cx_ + 1.25, HAUT - (cy_ + 0.98)), 1.22, transform=mm, color=COUL[p["categorie"]]))
+        texte(cx_ + 1.25, cy_ + 1.0, str(p["n"]), 3.9, "white", "bold", ha="center", va="center")
+        ligne = f"{court(p['nom'])} – {p['commune']}"
+        if len(ligne) > 52:
+            ligne = ligne[:51] + "…"
+        texte(cx_ + 3.4, cy_ + 1.55, ligne, taille_l)
+        texte(cx_ + col_w - 2, cy_ + 1.55, tel1(p["telephone"]), taille_l, DOUX, ha="right")
+    y += moitie * lh + 4
+
+    # Campagnes de stérilisation
+    fig.add_artist(Rectangle((CX, HAUT - y - 0.3), CW - 2, 0.3, transform=mm, color=FILET))
+    y += 4.2
+    texte(CX, y, "Stérilisation à prix réduit ou gratuite : foyers à faibles revenus, 2 chiens ou chats par an", 8.2, poids="bold")
+    y += 3.6
+    texte(CX, y, "Contactez l'intercommunalité de votre commune (couleur de fond de la carte). Puce obligatoire : "
+          "chiens > 4 mois, chats > 7 mois.", 5.8, DOUX)
+    y += 3.4
+    for s in sans["sterilisation"]:
+        fig.add_artist(Rectangle((CX, HAUT - (y + 2.0)), 2.6, 2.6, transform=mm, color=EPCI_COUL[s["epci"]], ec=EPCI_FONCE[s["epci"]], lw=0.5))
+        texte(CX + 4, y + 1.6, f"{s['epci']}  {s['telephone']}", 6.2, EPCI_FONCE[s["epci"]], "bold")
+        texte(CX + 34, y + 1.6, s["resume"], 5.6)
+        y += 2.95
+    y += 2.5
+
+    # Associations
+    fig.add_artist(Rectangle((CX, HAUT - y - 0.3), CW - 2, 0.3, transform=mm, color=FILET))
+    y += 4.2
+    assos = sans["associations"]
+    texte(CX, y, f"Associations de sauvetage et relais sans local public ({len(assos)})", 8.2, poids="bold")
+    texte(CX + CW - 2, y, "(commune du siège quand elle est connue)", 5.6, DOUX, ha="right")
+    y += 3.6
+    ncol, aw, alh = 3, (CW - 2) / 3, 2.42
+    par_col = math.ceil(len(assos) / ncol)
+    for i, a in enumerate(assos):
+        cx_ = CX + (i // par_col) * aw
+        cy_ = y + (i % par_col) * alh
+        nom = a["nom"].split(" – ")[0]
+        contact = tel1(a.get("telephone")) or a.get("email") or "Facebook"
+        if a.get("commune"):
+            nom += f" ({a['commune']})"
+        if len(nom) > 30:
+            nom = nom[:29] + "…"
+        texte(cx_, cy_, nom, 5.2, poids="bold")
+        c = contact if len(contact) <= 25 else contact[:24] + "…"
+        texte(cx_ + aw - 1.5, cy_, c, 5.0, DOUX, ha="right")
+    y += par_col * alh + 1.2
+    relais = ", ".join(r["nom"] for r in sans["relais_hors_ile"])
+    texte(CX, y, f"Relais basés hors de l'île : {relais}.", 5.3, DOUX)
+    y += 4
+
+    # Contacts utiles
+    fig.add_artist(Rectangle((CX, HAUT - y - 0.3), CW - 2, 0.3, transform=mm, color=FILET))
+    y += 4.2
+    texte(CX, y, "Contacts utiles", 8.2, poids="bold")
+    y += 3.4
+    lignes = [
+        "Maltraitance : DAAF de La Réunion 02 62 30 89 89 · Animal perdu ou trouvé : vérifier la puce sur i-cad.fr, groupe Facebook « Pattes en Cavale 974 »",
+        "Vétérinaires à domicile : " + " · ".join(f"{v['nom']} {v['telephone']}" for v in sans["veterinaires_mobiles"]),
+        "Soins solidaires : Vétérinaires Pour Tous – Île de La Réunion (sous conditions de ressources)",
+    ]
+    for l in lignes:
+        texte(CX, y, l, 5.5)
+        y += 2.8
+
+    # QR code et sources (bas de colonne)
+    qr = segno.make(URL, error="m")
+    mat = [list(r) for r in qr.matrix]
+    taille_qr, n_mod = 30.0, len(mat)
+    qx, qy = CX + CW - 2 - taille_qr, 9.0  # coin bas-gauche, en mm depuis le bas de la page
+    m = taille_qr / n_mod
+    for i, rang in enumerate(mat):
+        for j, v in enumerate(rang):
+            if v:
+                fig.add_artist(Rectangle((qx + j * m, qy + (n_mod - 1 - i) * m), m * 1.02, m * 1.02, transform=mm, color=ENCRE, lw=0))
+    yb = HAUT - qy - taille_qr + 3
+    texte(CX, yb, "Carte interactive, itinéraires et mises à jour :", 7.6, poids="bold")
+    texte(CX, yb + 4, URL, 7.0, EPCI_FONCE["CIREST"])
+    texte(CX, yb + 8.5, "Scannez le QR code pour ouvrir la carte sur votre téléphone : fiches détaillées,", 5.8, DOUX)
+    texte(CX, yb + 11.3, "bouton « Y aller » vers Google Maps, conditions de chaque campagne de stérilisation.", 5.8, DOUX)
+    texte(CX, yb + 17, "Sources : Préfecture de La Réunion (associations 2023, stérilisation), Ordre des vétérinaires,", 5.0, DOUX)
+    texte(CX, yb + 19.4, "intercommunalités (TCO, CINOR, CIREST, CIVIS, CASUD), RNA. Adresses : BAN. Contours : IGN / geo.api.gouv.fr.", 5.0, DOUX)
+    texte(CX, yb + 21.8, "Positions parfois approximatives. Réalisation : Geomark SIG.", 5.0, DOUX)
+
+    sortie = os.path.join(RACINE, "sorties")
+    os.makedirs(sortie, exist_ok=True)
+    base = os.path.join(sortie, "carte_A3_defense_animale_reunion")
+    fig.savefig(base + ".pdf")
+    fig.savefig(base + ".png", dpi=300)
+    print("écrit :", base + ".pdf", "et .png ;", len(pts), "points,", len(assos), "associations")
+
+
+if __name__ == "__main__":
+    main()

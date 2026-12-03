@@ -20,7 +20,8 @@
       "justificatifs": "Non précisés sur le site : à demander au téléphone.",
       "demarche": "Par téléphone, ou en ligne sur mesdemarches.cinor.re.",
       "statut": "Pas de dates de campagne indiquées.",
-      "source": "cinor.re (Out zanimo, okip a li)"
+      "source": "cinor.re (Out zanimo, okip a li)",
+      "resume": "Foyers non imposables · stérilisation gratuite (2 animaux/an), puce remboursée à 50 %"
     },
     {
       "nom": "TCO",
@@ -43,7 +44,8 @@
       "justificatifs": "Pièce d'identité, justificatif de domicile de moins de 6 mois, justificatif de revenus de l'année précédente, certificat d'identification si l'animal est déjà pucé.",
       "demarche": "Formulaire en ligne sur tco.re, rendez-vous avec le conseiller numérique de votre commune, ou rendez-vous par téléphone au numéro vert.",
       "statut": "Opération cofinancée par l'État (contrat de convergence 2024-2027).",
-      "source": "tco.re"
+      "source": "tco.re",
+      "resume": "Revenu fiscal < 18 000 € (seul) ou 36 000 € (couple) · stérilisation gratuite (2/an), puce 40 €"
     },
     {
       "nom": "CIVIS",
@@ -67,7 +69,8 @@
       "justificatifs": "Justificatif de domicile de moins de 3 mois, pièce d'identité, avis de non-imposition.",
       "demarche": "Dossier monté directement chez l'un des 13 vétérinaires partenaires (réseau Vétérinaires Pour Tous Réunion) listés sur civis.re.",
       "statut": "Campagne 2026 lancée le 30 mars 2026 : vérifier qu'elle est toujours ouverte.",
-      "source": "civis.re (page du 30/03/2026)"
+      "source": "civis.re (page du 30/03/2026)",
+      "resume": "Foyers non imposables · aide 2026 chez 13 vétérinaires partenaires (Vétérinaires Pour Tous)"
     },
     {
       "nom": "CIREST",
@@ -91,7 +94,8 @@
       "justificatifs": "À demander au téléphone.",
       "demarche": "Par téléphone.",
       "statut": "La préfecture annonçait une reprise de la campagne à partir de janvier 2026.",
-      "source": "Préfecture (25/11/2025)"
+      "source": "Préfecture (25/11/2025)",
+      "resume": "Conditions à demander par téléphone (site inaccessible)"
     },
     {
       "nom": "CASUD",
@@ -113,7 +117,8 @@
       "justificatifs": "Copies : justificatif de domicile, pièce d'identité du propriétaire, avis de non-imposition 2025 sur les revenus 2024, carte I-CAD de l'animal.",
       "demarche": "Formulaire de demande 2026 à envoyer par mail (campagne-sterilisation@casud.re) ou par courrier à la fourrière CASUD, 33 bis chemin de la Bergerie, 97430 Le Tampon ; ou en ligne sur casud.re/steriliser-un-animal.",
       "statut": "Campagne 2026 ouverte depuis le 17 mars 2026, jusqu'à épuisement des crédits.",
-      "source": "casud.re"
+      "source": "casud.re",
+      "resume": "Non imposables en 2025 · dossier à campagne-sterilisation@casud.re ou à la fourrière"
     }
   ],
   "associations": [

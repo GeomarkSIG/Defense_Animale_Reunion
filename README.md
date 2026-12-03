@@ -21,6 +21,8 @@ carte s'accompagne d'un annuaire des associations de sauvetage et relais, et des
 | `donnees/sans_adresse.json` | Associations sans local, relais hors île, campagnes de stérilisation, contacts utiles |
 | `donnees/communes_974.geojson` | Contours des communes (geo.api.gouv.fr) |
 | `scripts/geocoder.py` | Géocode le CSV avec la Base Adresse Nationale et produit le GeoJSON |
+| `scripts/carte_a3.py` | Produit la carte imprimable A3 (PDF vectoriel + PNG 300 dpi) dans `sorties/` |
+| `sorties/carte_A3_defense_animale_reunion.pdf` | Carte A3 paysage à imprimer : points numérotés, encarts, listes, QR code |
 | `scripts/construire_donnees.py` | Regroupe toutes les données dans `donnees/donnees.js`, lu par la carte |
 | `donnees/donnees.js` | Fichier généré : ne pas le modifier à la main |
 
@@ -31,6 +33,8 @@ carte s'accompagne d'un annuaire des associations de sauvetage et relais, et des
 2. Relancer le géocodage : `python scripts/geocoder.py .` (il régénère aussi `donnees/donnees.js`).
 3. Pour les structures sans adresse, modifier `donnees/sans_adresse.json`, puis lancer
    `python scripts/construire_donnees.py .`
+
+Carte A3 : `python scripts/carte_a3.py .` (QR code : `python -m pip install --target .lib segno` une fois).
 
 Aperçu local : ouvrir simplement `index.html` dans le navigateur. Les données sont embarquées dans `donnees.js` et
 le fond de carte IGN accepte l'ouverture directe.
