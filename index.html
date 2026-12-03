@@ -106,30 +106,57 @@ footer .credit b{color:var(--encre)}
 #accueil label.petit{display:flex;align-items:center;gap:6px;margin:8px 0 14px}
 #accueil-ok{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:var(--accent);color:#fff;
   font-size:.95rem;font-weight:600;cursor:pointer}
-#bascule{display:none}
+/* Les filtres de catégories ne concernent que l'onglet « Sur la carte » */
+#panneau[data-onglet="assos"] .filtres,#panneau[data-onglet="contacts"] .filtres{display:none}
+#bascule,#rouvrir{display:none}
+/* Volet « fiche » (mobile) : fiche commune avec retour à la carte */
+#fiche{position:fixed;inset:0;z-index:4000;background:rgba(10,15,20,.45);display:flex;align-items:flex-end;justify-content:center}
+#fiche[hidden]{display:none}
+#fiche .feuille{background:var(--panneau);color:var(--encre);width:100%;max-width:560px;max-height:82vh;overflow-y:auto;
+  border-radius:14px 14px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.3);font-size:.9rem;line-height:1.5}
+#fiche .barre{position:sticky;top:0;background:var(--panneau);padding:10px 14px;border-bottom:1px solid var(--trait);display:flex}
+#fiche .barre button{flex:1;padding:10px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;
+  font-size:.95rem;cursor:pointer}
+#fiche .contenu{padding:12px 16px 20px}
+#fiche .contenu h3{margin:2px 0 6px;font-size:1.05rem}
+#fiche .contenu .cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+#fiche .contenu a{color:var(--accent)}
+#fiche .contenu ul{margin:4px 0 0;padding-left:18px}
 @media (max-width:760px){
   #app{flex-direction:column-reverse}
-  #panneau{width:100%;height:46%;border-right:0;border-top:1px solid var(--trait)}
-  #panneau.replie{height:auto}
-  #panneau.replie .filtres,#panneau.replie .recherche,#panneau.replie .onglets,#panneau.replie #liste,#panneau.replie footer{display:none}
-  #carte{height:54%}
+  #panneau{width:100%;height:48%;border-right:0;border-top:1px solid var(--trait);transition:height .2s}
+  #carte{height:52%;transition:height .2s}
+  /* Onglets Associations / Contacts : le panneau prend presque tout l'écran */
+  #panneau[data-onglet="assos"],#panneau[data-onglet="contacts"]{height:80%}
+  #panneau[data-onglet="assos"] + #carte,#panneau[data-onglet="contacts"] + #carte{height:20%}
+  #panneau[data-onglet="assos"] + #carte .btn-assos{display:none}
+  /* Légende (filtres) masquable pour laisser la place à la liste */
+  #panneau.sans-legende .filtres{display:none}
+  /* Panneau replié après un clic sur une structure : la carte prend tout l'écran */
+  #panneau.replie{height:auto !important}
+  #panneau.replie .filtres,#panneau.replie .recherche,#panneau.replie .onglets,#panneau.replie #liste,
+  #panneau.replie footer,#panneau.replie #bascule{display:none}
+  #panneau.replie + #carte{height:100% !important}
+  #panneau.replie #rouvrir{display:inline-block}
   footer{display:none}
   .leaflet-control.legende-terr{display:none}
   .sous{display:none}
   .filtres{padding:8px 16px}
   .filtre{padding:4px 8px}
-  #panneau.replie + #carte{height:100%}
-  #bascule{display:inline-block;float:right;background:none;border:1px solid var(--trait);border-radius:6px;
+  #bascule,#rouvrir{float:right;margin-left:6px;background:none;border:1px solid var(--trait);border-radius:6px;
     color:var(--encre);padding:3px 8px;font-size:.8rem}
+  #bascule{display:inline-block}
+  #panneau[data-onglet="assos"] #bascule,#panneau[data-onglet="contacts"] #bascule{display:none}
   header{padding:10px 16px}
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <aside id="panneau">
+  <aside id="panneau" data-onglet="carte">
     <header>
-      <button id="bascule" type="button" aria-expanded="true">Masquer</button>
+      <button id="bascule" type="button" aria-expanded="true">Masquer la légende</button>
+      <button id="rouvrir" type="button">Afficher la liste ▴</button>
       <button id="info" type="button" title="À propos de la carte" aria-label="À propos de la carte">ⓘ</button>
       <h1>Zanimo 974</h1>
       <p class="sous">La carte de la protection animale à La Réunion : fourrières, refuges, vétérinaires et associations.</p>
@@ -154,6 +181,13 @@ footer .credit b{color:var(--encre)}
     </footer>
   </aside>
   <div id="carte" role="region" aria-label="Carte"></div>
+</div>
+
+<div id="fiche" role="dialog" aria-modal="true" aria-label="Fiche" hidden>
+  <div class="feuille">
+    <div class="barre"><button type="button">← Retour à la carte</button></div>
+    <div class="contenu"></div>
+  </div>
 </div>
 
 <div id="accueil" role="dialog" aria-modal="true" aria-labelledby="accueil-titre" hidden>
@@ -349,14 +383,18 @@ function demarrer(){
     onEachFeature: (f, couche) => {
       const nom = f.properties.nom, s = campagne[epciDe[nom]];
       const assos = assosDe[nom] || [];
-      couche.bindPopup(`<div class="cat" style="color:${EPCI_COULEURS[s.epci]}">${esc(s.epci)} · ${esc(s.nom_long)}</div>` +
+      const html = (`<div class="cat" style="color:${EPCI_COULEURS[s.epci]}">${esc(s.epci)} · ${esc(s.nom_long)}</div>` +
         `<h3>${esc(nom)}</h3>` +
         `<b>Campagne de stérilisation</b> : chiens et chats des foyers à faibles revenus<br>☎ ${tel(s.telephone)}` +
         (s.horaires ? ` · ${esc(s.horaires)}` : "") +
         detailsCampagne(s) + (s.web ? `<br>🔗 ${lien(s.web)}` : "") +
         `<br><br><b>Fourrière du secteur</b><br>${esc(s.fourriere)}` +
-        (assos.length ? `<br><br><b>Associations dont le siège est ici</b><ul>${assos.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""),
-        {maxWidth: 320, maxHeight: 360});
+        (assos.length ? `<br><br><b>Associations dont le siège est ici</b><ul>${assos.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""));
+      // Sur ordinateur : bulle sur la carte. Sur mobile : volet plein écran avec un bouton de retour à la carte.
+      couche.on("click", ev => {
+        if(estMobile()) ouvrirFiche(html);
+        else L.popup({maxWidth: 320, maxHeight: 360}).setLatLng(ev.latlng).setContent(html).openOn(carte);
+      });
       couche.on("mouseover", () => couche.setStyle({fillOpacity: .32}));
       couche.on("mouseout", () => territoires.resetStyle(couche));
     }
@@ -388,7 +426,8 @@ function demarrer(){
       (p.approximatif ? `<div class="approx">Emplacement indicatif : se référer à l'adresse</div>` : "") +
       `<div class="boutons"><a class="y-aller" href="${itineraire(p, lat, lon)}" target="_blank" rel="noopener">Y aller ↗</a>` +
       `<a class="horaires" href="${ficheGoogle(p)}" target="_blank" rel="noopener" title="Horaires d'ouverture à jour sur Google Maps">🕒 Horaires</a></div>` +
-      `<div style="color:#888;font-size:.72rem;margin-top:4px">Source : ${esc(p.source)}</div>`, {maxWidth: 300});
+      `<div style="color:#888;font-size:.72rem;margin-top:4px">Source : ${esc(p.source)}</div>`,
+      {maxWidth: 300, maxHeight: estMobile() ? 300 : null, autoPanPadding: [12, 12]});
     m.addTo(couches[p.categorie]);
     marqueurs[i] = m;
   });
@@ -465,16 +504,31 @@ document.getElementById("liste").addEventListener("keydown", e => { if(e.key ===
 document.getElementById("q").addEventListener("input", afficher);
 function choisirOnglet(nom){
   document.querySelectorAll(".onglets button").forEach(x => x.setAttribute("aria-selected", x.dataset.onglet === nom));
-  onglet = nom; afficher();
+  onglet = nom;
+  document.getElementById("panneau").dataset.onglet = nom;  // agrandit le panneau sur mobile pour Associations / Contacts
+  afficher();
+  document.getElementById("liste").scrollTop = 0;
+  setTimeout(() => carte.invalidateSize(), 250);
 }
+const estMobile = () => matchMedia("(max-width:760px)").matches;
+
+// Volet « fiche » sur mobile
+const volet = document.getElementById("fiche");
+function ouvrirFiche(html){
+  volet.querySelector(".contenu").innerHTML = html;
+  volet.querySelector(".feuille").scrollTop = 0;
+  volet.hidden = false;
+}
+function fermerFiche(){ volet.hidden = true; }
+volet.querySelector(".barre button").addEventListener("click", fermerFiche);
+volet.addEventListener("click", e => { if(e.target === volet) fermerFiche(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !volet.hidden) fermerFiche(); });
 document.querySelectorAll(".onglets button").forEach(b => b.addEventListener("click", () => choisirOnglet(b.dataset.onglet)));
 function replier(oui){
-  const p = document.getElementById("panneau"), b = document.getElementById("bascule");
-  p.classList.toggle("replie", oui);
-  b.textContent = oui ? "Afficher la liste" : "Masquer";
-  b.setAttribute("aria-expanded", !oui);
-  setTimeout(() => carte.invalidateSize(), 50);
+  document.getElementById("panneau").classList.toggle("replie", oui);
+  setTimeout(() => carte.invalidateSize(), 250);
 }
+document.getElementById("rouvrir").addEventListener("click", () => replier(false));
 // Fenêtre d'accueil : affichée à la première visite, rouvrable avec le bouton ⓘ.
 const accueil = document.getElementById("accueil");
 function ouvrirAccueil(){ accueil.hidden = false; document.getElementById("accueil-ok").focus(); }
@@ -490,8 +544,13 @@ let dejaVu = false;
 try { dejaVu = localStorage.getItem("accueil-vu") === "1"; } catch(e) {}
 if(!dejaVu) ouvrirAccueil();
 
-document.getElementById("bascule").addEventListener("click", () =>
-  replier(!document.getElementById("panneau").classList.contains("replie")));
+// Bouton « Masquer la légende » (mobile) : cache seulement les filtres de catégories.
+document.getElementById("bascule").addEventListener("click", () => {
+  const p = document.getElementById("panneau"), b = document.getElementById("bascule");
+  const cache = p.classList.toggle("sans-legende");
+  b.textContent = cache ? "Afficher la légende" : "Masquer la légende";
+  b.setAttribute("aria-expanded", !cache);
+});
 
 // Démarrage en fin de script, une fois toutes les fonctions et constantes définies.
 try { demarrer(); } catch(e) {
