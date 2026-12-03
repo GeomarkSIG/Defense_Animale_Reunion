@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Défense animale à La Réunion</title>
+<meta name="description" content="Carte des fourrières, refuges, dispensaires, vétérinaires et associations de protection animale à La Réunion.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --fond:#f6f4ef; --panneau:#ffffff; --encre:#1f2a33; --doux:#5f6b76; --trait:#e3ded3;
+  --fourriere:#d9480f; --refuge:#2b8a3e; --dispensaire:#7048e8; --veterinaire:#1c7ed6;
+  --accent:#0b7285;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --fond:#12171c; --panneau:#1a2128; --encre:#e8edf2; --doux:#9aa7b4; --trait:#2c3640;
+    --fourriere:#ff7a3d; --refuge:#51cf66; --dispensaire:#9775fa; --veterinaire:#4dabf7; --accent:#3bc9db;
+  }
+}
+:root[data-theme="dark"]{
+  --fond:#12171c; --panneau:#1a2128; --encre:#e8edf2; --doux:#9aa7b4; --trait:#2c3640;
+  --fourriere:#ff7a3d; --refuge:#51cf66; --dispensaire:#9775fa; --veterinaire:#4dabf7; --accent:#3bc9db;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fond);color:var(--encre);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+#app{display:flex;height:100%}
+#panneau{width:380px;max-width:100%;display:flex;flex-direction:column;background:var(--panneau);
+  border-right:1px solid var(--trait);z-index:1000}
+header{padding:16px 16px 10px;border-bottom:1px solid var(--trait)}
+h1{font-size:1.2rem;margin:0 0 4px}
+.sous{color:var(--doux);font-size:.85rem;margin:0}
+.filtres{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px}
+.filtre{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--trait);border-radius:8px;
+  cursor:pointer;font-size:.85rem;user-select:none}
+.filtre input{margin:0;accent-color:var(--accent)}
+.pastille{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.filtre .nb{margin-left:auto;color:var(--doux);font-variant-numeric:tabular-nums}
+.recherche{padding:0 16px 10px}
+.recherche input{width:100%;padding:8px 10px;border:1px solid var(--trait);border-radius:8px;background:var(--fond);
+  color:var(--encre);font-size:.9rem}
+.onglets{display:flex;border-bottom:1px solid var(--trait);padding:0 8px}
+.onglets button{flex:1;background:none;border:0;padding:10px 4px;color:var(--doux);font-size:.85rem;cursor:pointer;
+  border-bottom:2px solid transparent}
+.onglets button[aria-selected="true"]{color:var(--encre);border-bottom-color:var(--accent);font-weight:600}
+#liste{flex:1;overflow-y:auto;padding:4px 0}
+.item{padding:9px 16px;border-bottom:1px solid var(--trait);cursor:pointer;display:flex;gap:10px}
+.item:hover{background:var(--fond)}
+.item .pastille{margin-top:4px}
+.item b{display:block;font-size:.9rem;font-weight:600}
+.item small{color:var(--doux);font-size:.8rem;display:block}
+.carte-info{padding:10px 16px;border-bottom:1px solid var(--trait);font-size:.85rem}
+.carte-info b{display:block;font-size:.9rem}
+.carte-info a{color:var(--accent)}
+.groupe{padding:10px 16px 4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--doux);font-weight:600}
+footer{padding:8px 16px;border-top:1px solid var(--trait);font-size:.72rem;color:var(--doux);line-height:1.4}
+footer a{color:var(--doux)}
+#carte{flex:1;height:100%}
+.leaflet-popup-content{font-size:.85rem;line-height:1.45;margin:12px 14px}
+.leaflet-popup-content h3{margin:0 0 2px;font-size:.95rem}
+.leaflet-popup-content .cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.leaflet-popup-content .approx{color:#b35c00;font-size:.75rem}
+.leaflet-popup-content a{color:#0b7285}
+.marqueur{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.marqueur.gros{width:20px;height:20px}
+#bascule{display:none}
+@media (max-width:760px){
+  #app{flex-direction:column-reverse}
+  #panneau{width:100%;height:46%;border-right:0;border-top:1px solid var(--trait)}
+  #panneau.replie{height:auto}
+  #panneau.replie .filtres,#panneau.replie .recherche,#panneau.replie .onglets,#panneau.replie #liste,#panneau.replie footer{display:none}
+  #carte{height:54%}
+  footer{display:none}
+  .sous{display:none}
+  .filtres{padding:8px 16px}
+  .filtre{padding:4px 8px}
+  #panneau.replie + #carte{height:100%}
+  #bascule{display:inline-block;float:right;background:none;border:1px solid var(--trait);border-radius:6px;
+    color:var(--encre);padding:3px 8px;font-size:.8rem}
+  header{padding:10px 16px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panneau">
+    <header>
+      <button id="bascule" type="button" aria-expanded="true">Masquer</button>
+      <h1>Défense animale à La Réunion</h1>
+      <p class="sous">Fourrières, refuges, dispensaires, vétérinaires et associations : liste non exhaustive.</p>
+    </header>
+    <div class="filtres" id="filtres"></div>
+    <div class="recherche"><input id="q" type="search" placeholder="Rechercher un nom, une commune…" aria-label="Rechercher"></div>
+    <div class="onglets" role="tablist">
+      <button role="tab" aria-selected="true" data-onglet="carte">Sur la carte</button>
+      <button role="tab" aria-selected="false" data-onglet="assos">Associations</button>
+      <button role="tab" aria-selected="false" data-onglet="contacts">Contacts utiles</button>
+    </div>
+    <div id="liste"></div>
+    <footer>
+      Sources : Préfecture de La Réunion (liste 2023 des associations, campagnes de stérilisation 2025), annuaire de l'Ordre
+      des vétérinaires, sites des intercommunalités (TCO, CINOR, CIREST, CIVIS, CASUD), APPAR. Géocodage : Base Adresse
+      Nationale. Données de décembre 2026, à vérifier avant tout déplacement.
+      <a href="https://github.com/GeomarkSIG/Defense_Animale_Reunion">Signaler une erreur</a>.
+    </footer>
+  </aside>
+  <div id="carte" role="region" aria-label="Carte"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const CATS = {
+  fourriere:   {lib: "Fourrières",    un: "Fourrière",        couleur: "--fourriere",  gros: true},
+  refuge:      {lib: "Refuges / SPA", un: "Refuge / SPA",     couleur: "--refuge",     gros: true},
+  dispensaire: {lib: "Dispensaires",  un: "Dispensaire",      couleur: "--dispensaire", gros: true},
+  veterinaire: {lib: "Vétérinaires",  un: "Vétérinaire",      couleur: "--veterinaire", gros: false},
+};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+function tel(t){
+  if(!t) return "";
+  return t.split("/").map(x => x.trim()).filter(Boolean)
+    .map(x => `<a href="tel:${x.replace(/[^\d+]/g,"")}">${esc(x)}</a>`).join(" · ");
+}
+function lien(u){
+  if(!u) return "";
+  const court = u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+  return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(court.length > 42 ? court.slice(0,40)+"…" : court)}</a>`;
+}
+function fiche(p){
+  const lignes = [];
+  if(p.adresse) lignes.push(esc(`${p.adresse}, ${p.code_postal} ${p.commune}`));
+  if(p.telephone) lignes.push("☎ " + tel(p.telephone));
+  if(p.email) lignes.push(`✉ <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
+  if(p.web) lignes.push("🔗 " + lien(p.web));
+  if(p.notes) lignes.push(`<i>${esc(p.notes)}</i>`);
+  return lignes.join("<br>");
+}
+
+const carte = L.map("carte", {zoomControl: true, zoomSnap: 0.25}).setView([-21.13, 55.53], 10);
+const wmts = (couche, format) => "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal" +
+  `&LAYER=${couche}&TILEMATRIXSET=PM&FORMAT=${format}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
+const ign = '&copy; <a href="https://www.ign.fr/">IGN</a> – Géoplateforme · Adresses : BAN';
+const fonds = {
+  "Plan IGN": L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "image/png"), {maxZoom: 19, attribution: ign}),
+  "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Adresses : BAN'}),
+  "Photographies aériennes": L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS", "image/jpeg"), {maxZoom: 19, attribution: ign}),
+};
+fonds["Plan IGN"].addTo(carte);
+L.control.layers(fonds, null, {position: "topright"}).addTo(carte);
+L.control.scale({imperial: false}).addTo(carte);
+
+const couches = {}, marqueurs = [];
+let structures = [], annexes = {}, onglet = "carte";
+
+function icone(cat){
+  const c = CATS[cat];
+  return L.divIcon({className: "", iconSize: c.gros ? [20,20] : [16,16],
+    html: `<div class="marqueur ${c.gros ? "gros" : ""}" style="background:${css(c.couleur)}"></div>`});
+}
+
+Promise.all([
+  fetch("donnees/structures.geojson").then(r => r.json()),
+  fetch("donnees/communes_974.geojson").then(r => r.json()),
+  fetch("donnees/sans_adresse.json").then(r => r.json()),
+]).then(([geo, communes, sans]) => {
+  annexes = sans;
+  L.geoJSON(communes, {interactive: false,
+    style: {color: css("--accent"), weight: 1, opacity: .45, fillOpacity: .03}}).addTo(carte);
+
+  // Points superposés (même adresse) : léger décalage en cercle pour qu'ils restent cliquables.
+  const vus = {};
+  geo.features.forEach(f => {
+    const k = f.geometry.coordinates.join(",");
+    const n = vus[k] = (vus[k] || 0) + 1;
+    if(n > 1){
+      const a = n * 2.1;
+      f.geometry.coordinates = [f.geometry.coordinates[0] + Math.cos(a) * 0.00035, f.geometry.coordinates[1] + Math.sin(a) * 0.00035];
+    }
+  });
+
+  Object.keys(CATS).forEach(c => couches[c] = L.layerGroup().addTo(carte));
+  structures = geo.features.map(f => f.properties);
+  geo.features.forEach((f, i) => {
+    const p = f.properties, c = CATS[p.categorie];
+    const [lon, lat] = f.geometry.coordinates;
+    const m = L.marker([lat, lon], {icon: icone(p.categorie), title: p.nom, zIndexOffset: c.gros ? 500 : 0});
+    m.bindPopup(`<div class="cat" style="color:${css(c.couleur)}">${c.un}</div><h3>${esc(p.nom)}</h3>${fiche(p)}` +
+      (p.approximatif ? `<div class="approx">Position approximative (rue ou quartier)</div>` : "") +
+      `<div style="color:#888;font-size:.72rem;margin-top:4px">Source : ${esc(p.source)}</div>`, {maxWidth: 300});
+    m.addTo(couches[p.categorie]);
+    marqueurs[i] = m;
+  });
+  carte.fitBounds(L.geoJSON(communes).getBounds(), {padding: [10, 10]});
+  construireFiltres();
+  afficher();
+}).catch(e => {
+  document.getElementById("liste").innerHTML = `<div class="carte-info">Impossible de charger les données (${esc(e.message)}).</div>`;
+});
+
+function construireFiltres(){
+  const el = document.getElementById("filtres");
+  el.innerHTML = Object.entries(CATS).map(([k, c]) => {
+    const nb = structures.filter(s => s.categorie === k).length;
+    return `<label class="filtre"><input type="checkbox" data-cat="${k}" checked>
+      <span class="pastille" style="background:${css(c.couleur)}"></span>${c.lib}<span class="nb">${nb}</span></label>`;
+  }).join("");
+  el.addEventListener("change", e => {
+    const k = e.target.dataset.cat;
+    e.target.checked ? couches[k].addTo(carte) : carte.removeLayer(couches[k]);
+    afficher();
+  });
+}
+const actif = k => carte.hasLayer(couches[k]);
+
+function afficher(){
+  const q = norm(document.getElementById("q").value);
+  const el = document.getElementById("liste");
+  if(onglet === "carte"){
+    const ordre = Object.keys(CATS);
+    const rows = structures.map((p, i) => ({p, i}))
+      .filter(({p}) => actif(p.categorie) && (!q || norm(`${p.nom} ${p.commune} ${p.adresse}`).includes(q)))
+      .sort((a, b) => ordre.indexOf(a.p.categorie) - ordre.indexOf(b.p.categorie) || a.p.commune.localeCompare(b.p.commune, "fr") || a.p.nom.localeCompare(b.p.nom, "fr"));
+    el.innerHTML = rows.length ? rows.map(({p, i}) => `<div class="item" data-i="${i}" tabindex="0">
+      <span class="pastille" style="background:${css(CATS[p.categorie].couleur)}"></span>
+      <div><b>${esc(p.nom)}</b><small>${esc(p.commune)}${p.telephone ? " · " + esc(p.telephone) : ""}</small></div></div>`).join("")
+      : `<div class="carte-info">Aucun résultat.</div>`;
+  } else {
+    const blocs = onglet === "assos"
+      ? [["Associations de sauvetage et relais (sans local public)", annexes.associations],
+         ["Relais basés hors de l'île", annexes.relais_hors_ile]]
+      : [["Campagnes de stérilisation (foyers modestes)", annexes.sterilisation],
+         ["Fourrière non localisée", annexes.fourrieres],
+         ["Vétérinaires à domicile / itinérants", annexes.veterinaires_mobiles],
+         ["Contacts utiles", annexes.contacts_utiles],
+         ["Sources", [{nom: "D'où viennent les données", notes: document.querySelector("footer").textContent.trim().replace(/\s+/g, " ")}]]];
+    el.innerHTML = blocs.map(([titre, items]) => {
+      const f = (items || []).filter(a => !q || norm(`${a.nom} ${a.secteur || ""}`).includes(q));
+      if(!f.length) return "";
+      return `<div class="groupe">${titre} (${f.length})</div>` + f.map(a => `<div class="carte-info"><b>${esc(a.nom)}</b>` +
+        [a.secteur && esc(a.secteur), a.horaires && esc(a.horaires), a.telephone && "☎ " + tel(a.telephone),
+         a.email && `✉ <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`, a.web && "🔗 " + lien(a.web),
+         a.notes && `<i>${esc(a.notes)}</i>`].filter(Boolean).join("<br>") + `</div>`).join("");
+    }).join("") || `<div class="carte-info">Aucun résultat.</div>`;
+  }
+}
+
+document.getElementById("liste").addEventListener("click", e => {
+  const it = e.target.closest(".item"); if(!it) return;
+  const m = marqueurs[+it.dataset.i];
+  carte.setView(m.getLatLng(), Math.max(carte.getZoom(), 15));
+  m.openPopup();
+  if(matchMedia("(max-width:760px)").matches) replier(true);
+});
+document.getElementById("liste").addEventListener("keydown", e => { if(e.key === "Enter") e.target.click(); });
+document.getElementById("q").addEventListener("input", afficher);
+document.querySelectorAll(".onglets button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".onglets button").forEach(x => x.setAttribute("aria-selected", x === b));
+  onglet = b.dataset.onglet; afficher();
+}));
+function replier(oui){
+  const p = document.getElementById("panneau"), b = document.getElementById("bascule");
+  p.classList.toggle("replie", oui);
+  b.textContent = oui ? "Afficher la liste" : "Masquer";
+  b.setAttribute("aria-expanded", !oui);
+  setTimeout(() => carte.invalidateSize(), 50);
+}
+document.getElementById("bascule").addEventListener("click", () =>
+  replier(!document.getElementById("panneau").classList.contains("replie")));
+</script>
+</body>
+</html>

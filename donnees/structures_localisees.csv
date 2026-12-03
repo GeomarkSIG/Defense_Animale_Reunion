@@ -1,0 +1,70 @@
+categorie;nom;adresse;code_postal;commune;telephone;email;web;notes;source;requete
+fourriere;Fourrière intercommunale TCO (Cambaie);13 rue Albertine Desprez, ZA Cambaie;97460;Saint-Paul;0800 605 605 / 02 62 32 12 12;courrier@tco.re;https://www.tco.re;Secteur Ouest. Adresse issue d'une fiche de 2014, à vérifier;TCO;
+fourriere;Futur Centre animalier intercommunal Ouest (L'Éperon);L'Éperon;97460;Saint-Paul;;;https://www.tco.re;Fourrière + refuge + espace pédagogique, livraison prévue en 2027. Position approximative;TCO 2025;
+fourriere;Fourrière CINOR;rue André Lardy;97438;Sainte-Marie;0800 315 316;environnement@cinor.org;https://www.cinor.re;Secteur Nord. Numéros divergents selon les sources (02 62 28 98 84, 02 62 29 77 03);CINOR / APPAR;
+fourriere;Fourrière CIREST;10 chemin Grand Canal, Champ Borne;97440;Saint-André;02 62 46 06 49;fourriere@cirest.fr;https://www.cirest.fr/errance-animale/;Secteur Est;CIREST / JPA;
+fourriere;Fourrière CIVIS (site des Velours);199 chemin Charrette, Pierrefonds;97410;Saint-Pierre;02 62 35 25 58 / 0800 501 501;accueil@civis.re;https://www.civis.re;Secteur Sud-Ouest;CIVIS / DAAF;
+refuge;SPA de La Réunion – refuge Nord;110 rue André Lardy;97438;Sainte-Marie;06 92 30 86 88;spa.reunion@orange.fr;https://www.facebook.com/profile.php?id=100064761247130;Lun.–sam. 10h–17h;Préfecture 2023;
+refuge;SPA du Sud;199 chemin Charrette;97410;Saint-Pierre;02 62 25 98 17;spa.dusud@gmail.com;https://www.facebook.com/Spadusud;Même site que la fourrière CIVIS;Préfecture 2023;
+refuge;Refuge SPA du Grand Prado;Grand Prado;97438;Sainte-Marie;02 62 28 67 78;;;Position approximative (quartier);APPAR;
+refuge;Refuge SPA du Tampon;chemin de la Bergerie, Bérive;97430;Le Tampon;02 62 43 45 21;;;Possiblement fermé, à vérifier;DAAF / APPAR;
+dispensaire;SPA Réunion – dispensaire de stérilisation;26 rue des Écoliers, Moufia, Sainte-Clotilde;97490;Saint-Denis;02 62 41 50 44 / 06 92 67 02 37;dispensaire.spa@orange.fr;;Stérilisation gratuite pour non-imposables (secteur CINOR);Ordre des vétérinaires / Koz'Animal;
+veterinaire;Clinique vétérinaire du Barachois;14 rue de l'Artillerie;97400;Saint-Denis;02 62 21 22 90;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire Providence;13 boulevard de Saint-François;97400;Saint-Denis;02 62 20 18 18;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire Eucalyptus;24 route des Eucalyptus;97400;Saint-Denis;02 62 47 77 46;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire de la Montagne – Luna Park;24b chemin Hautbois;97417;Saint-Denis;02 62 23 95 68;;;;Ordre des vétérinaires;
+veterinaire;Bourbon Véto;40 rue Jacob;97400;Saint-Denis;02 62 21 40 28;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire Weber Bénard;30 boulevard Jean Jaurès;97400;Saint-Denis;02 62 23 51 06;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire Hossein-Zadeh / Roy;34 boulevard du Chaudron, Sainte-Clotilde;97490;Saint-Denis;02 62 29 84 04;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire Vétologie;10 rue de Béarn, Sainte-Clotilde;97490;Saint-Denis;02 62 47 16 08;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire du Dr Danneels;130 route du Bois de Nèfles, Sainte-Clotilde;97490;Saint-Denis;02 62 97 75 54;;;;Ordre des vétérinaires;130 Route de Bois de Nèfles 97400 Saint-Denis
+veterinaire;Cabinet vétérinaire RP;80 rue Léopold Rambaud, Sainte-Clotilde;97490;Saint-Denis;02 62 29 11 01;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire Chane-Po;106 avenue Marcel Hoarau, Sainte-Clotilde;97490;Saint-Denis;02 62 11 77 83;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire de la Bretagne;106 rue Gabriel Macé, Sainte-Clotilde;97490;Saint-Denis;02 62 72 22 29;;;;Ordre des vétérinaires;Route Gabriel Macé 97400 Saint-Denis
+veterinaire;Clinique vétérinaire de la Rivière des Pluies;16 avenue Roland Garros;97438;Sainte-Marie;02 62 53 43 43;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire Duparc;2 rue Louis Descottes;97438;Sainte-Marie;06 34 22 12 04;;;;Ordre des vétérinaires;
+veterinaire;Clinique Vet'Alizés Sainte-Suzanne;8 avenue Pierre Mendès France;97441;Sainte-Suzanne;02 62 30 35 35;;;;Ordre des vétérinaires;
+veterinaire;Vet'Alizés Saint-André;614 avenue des Mascareignes;97440;Saint-André;06 92 48 45 45;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire de Saint-André;600 chemin Ravine Creuse;97440;Saint-André;02 62 46 31 82 / 02 62 41 40 40;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire Kon-Sun-Tack (Chat Blanc);565 avenue Île de France;97440;Saint-André;02 62 48 08 08;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire de Bras-Panon;50 RN 2002;97412;Bras-Panon;02 62 40 40 42;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire des Marsouins;2 RN2;97470;Saint-Benoît;02 62 50 33 89;;;;Ordre des vétérinaires;Saint-Benoît
+veterinaire;Clinique vétérinaire des Plaines;11 bis cité ouvrière des Plaines;97470;Saint-Benoît;06 92 88 77 26;;;;Ordre des vétérinaires;les Plaines 97470 Saint-Benoît
+veterinaire;FamilyVets La Possession;84 rue Mahatma Gandhi;97419;La Possession;02 62 22 02 85;;;;Ordre des vétérinaires;
+veterinaire;Selarl Dr Reche;12 rue Victor Schoelcher;97419;La Possession;02 62 22 28 00;;;;Ordre des vétérinaires;
+veterinaire;FamilyVets Le Port;31 boulevard de Brest;97420;Le Port;02 62 43 47 30;;;;Ordre des vétérinaires;
+veterinaire;FamilyVets Saint-Paul;153 rue Marius et Ary Leblond;97460;Saint-Paul;02 62 45 57 14;;https://clinvetfm.com/;Urgences et gardes hors horaires;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire de Savanna;1 rue Jules Thirel;97460;Saint-Paul;02 62 45 13 14;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire de la Plaine;3 chemin Boutique Rouge;97411;Saint-Paul;02 62 59 30 33;;;;Ordre des vétérinaires;
+veterinaire;Vétérinaire Danneels Fleurimont;5 chemin Chevalier;97435;Saint-Paul;02 62 24 25 31;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire Cararo;57 rue Joseph Hubert;97435;Saint-Paul;02 62 55 76 92;;;Saint-Gilles-les-Hauts;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire de Saint-Gilles;40 rue Antoine de Bertin;97434;Saint-Paul;02 62 24 19 49;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire de Grand Fond;7 rue de la Cheminée;97434;Saint-Paul;02 62 38 10 14;;;Saint-Gilles-les-Bains;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire du Gatto-Ro;177 avenue de la Grande Ourse;97434;Saint-Paul;02 62 54 90 82;;;Mont Roquefeuil;Ordre des vétérinaires;
+veterinaire;Vet'O Lagon;4 rue des Maldives;97434;Saint-Paul;;;;;Ordre des vétérinaires;
+veterinaire;SO Véto La Saline;214 rue Jean Albany;97422;Saint-Paul;02 62 96 99 35;;;La Saline-les-Hauts;Ordre des vétérinaires;
+veterinaire;Selarlu Beaudouard;18 rue du Kiosque;97426;Les Trois-Bassins;06 92 52 75 24;;;;Ordre des vétérinaires;
+veterinaire;FamilyVets Saint-Leu;1 rue Compagnie des Indes;97436;Saint-Leu;02 62 34 91 64;;;;Ordre des vétérinaires;
+veterinaire;Selarlu Bonneville;234 rue du Général Lambert;97436;Saint-Leu;02 62 34 81 08;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire des Alizés;26 rue des Mascareignes;97436;Saint-Leu;02 62 71 08 44;;;La Pointe des Châteaux;Ordre des vétérinaires;
+veterinaire;SO Véto Piton Saint-Leu;11 rue Adrien Lagourgue;97424;Saint-Leu;02 62 39 00 43;;;;Ordre des vétérinaires;
+veterinaire;SO Véto Étang-Salé-les-Bains;14 place de la Principauté d'Andorre;97427;L'Étang-Salé;02 62 26 67 35;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire Autret-Reps;29A avenue Raymond Barre;97427;L'Étang-Salé;02 62 43 44 17;;;;Ordre des vétérinaires;
+veterinaire;SO Véto Les Avirons;42 avenue du Général de Gaulle;97425;Les Avirons;02 62 38 14 88;;;;Ordre des vétérinaires;
+veterinaire;SO Véto Saint-Louis;12 rue de la Poudrière;97450;Saint-Louis;02 62 26 02 05;;;;Ordre des vétérinaires;
+veterinaire;SO Véto Rivière Saint-Louis;130 route de Cilaos;97421;Saint-Louis;02 62 70 21 34;;;La Rivière;Ordre des vétérinaires;130 Rue de Cilaos 97450 Saint-Louis
+veterinaire;HappyVetRun La Rivière;195 rue de Cilaos;97421;Saint-Louis;02 62 70 03 21;;;La Rivière;Ordre des vétérinaires;195 Rue de Cilaos 97450 Saint-Louis
+veterinaire;Clinique vétérinaire du Bon Port;20 avenue du Président Mitterrand;97410;Saint-Pierre;02 62 32 56 67;;https://cliniquedubonport.fr/;Permanence de soins jour et nuit;Ordre des vétérinaires;
+veterinaire;RunVet;105 avenue du Président Mitterrand;97410;Saint-Pierre;02 62 35 15 15;;;;Ordre des vétérinaires;
+veterinaire;Vet Alliance Sud;99 rue Augustin Archambaud;97410;Saint-Pierre;02 62 25 15 26;;;;Ordre des vétérinaires;
+veterinaire;VetoRun;rue des Artisans, ZI n°2;97410;Saint-Pierre;02 62 96 36 34;;;;Ordre des vétérinaires;Allée des Artisans 97410 Saint-Pierre
+veterinaire;Véto P'tits Soins;56 route de l'Entre-Deux;97410;Saint-Pierre;02 62 34 15 14;;;;Ordre des vétérinaires;
+veterinaire;Chez Flo Véto;8 bis rue Pasteur, Ravine des Cabris;97432;Saint-Pierre;02 62 49 48 47;;;;Ordre des vétérinaires;8 Rue Pasteur Cd28 97432 Saint-Pierre
+veterinaire;SCP Madelenat-Parot;41 ligne Cambrai;97432;Saint-Pierre;02 62 49 61 95;;;Ravine des Cabris;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire du Vieux Mo;215 rue Mahé de Labourdonnais;97429;Petite-Île;02 62 56 87 46;;;;Ordre des vétérinaires;
+veterinaire;Citivéto Le Tampon;36 rue Marius et Ary Leblond;97430;Le Tampon;02 62 27 48 01;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire des Hauts;259 rue Jules Bertaut;97430;Le Tampon;02 62 27 01 37;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire des Hauts;4 impasse des Pommiers;97418;Le Tampon;02 62 27 01 37;;;Plaine-des-Cafres;Ordre des vétérinaires;La Plaine des Cafres 97430 Le Tampon
+veterinaire;Taovet Run;268 chemin Rosé Payet;97430;Le Tampon;02 62 42 99 87;;;;Ordre des vétérinaires;
+veterinaire;Clinique vétérinaire du Sud Sauvage;1 rue Léon Dehaulme;97480;Saint-Joseph;02 62 56 51 27;;;;Ordre des vétérinaires;
+veterinaire;Cabinet vétérinaire Husson-Léger;7C rue Raphaël Babet;97480;Saint-Joseph;02 62 56 66 66;;;;Ordre des vétérinaires;

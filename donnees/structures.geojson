@@ -1,0 +1,1592 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "fourriere",
+    "nom": "Fourrière intercommunale TCO (Cambaie)",
+    "adresse": "13 rue Albertine Desprez, ZA Cambaie",
+    "code_postal": "97460",
+    "commune": "Saint-Paul",
+    "telephone": "0800 605 605 / 02 62 32 12 12",
+    "email": "courrier@tco.re",
+    "web": "https://www.tco.re",
+    "notes": "Secteur Ouest. Adresse issue d'une fiche de 2014, à vérifier",
+    "source": "TCO",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.286791,
+     -20.963063
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "fourriere",
+    "nom": "Futur Centre animalier intercommunal Ouest (L'Éperon)",
+    "adresse": "L'Éperon",
+    "code_postal": "97460",
+    "commune": "Saint-Paul",
+    "telephone": "",
+    "email": "",
+    "web": "https://www.tco.re",
+    "notes": "Fourrière + refuge + espace pédagogique, livraison prévue en 2027. Position approximative",
+    "source": "TCO 2025",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.256667,
+     -21.042686
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "fourriere",
+    "nom": "Fourrière CINOR",
+    "adresse": "rue André Lardy",
+    "code_postal": "97438",
+    "commune": "Sainte-Marie",
+    "telephone": "0800 315 316",
+    "email": "environnement@cinor.org",
+    "web": "https://www.cinor.re",
+    "notes": "Secteur Nord. Numéros divergents selon les sources (02 62 28 98 84, 02 62 29 77 03)",
+    "source": "CINOR / APPAR",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.532719,
+     -20.897955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "fourriere",
+    "nom": "Fourrière CIREST",
+    "adresse": "10 chemin Grand Canal, Champ Borne",
+    "code_postal": "97440",
+    "commune": "Saint-André",
+    "telephone": "02 62 46 06 49",
+    "email": "fourriere@cirest.fr",
+    "web": "https://www.cirest.fr/errance-animale/",
+    "notes": "Secteur Est",
+    "source": "CIREST / JPA",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.688187,
+     -20.963937
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "fourriere",
+    "nom": "Fourrière CIVIS (site des Velours)",
+    "adresse": "199 chemin Charrette, Pierrefonds",
+    "code_postal": "97410",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 35 25 58 / 0800 501 501",
+    "email": "accueil@civis.re",
+    "web": "https://www.civis.re",
+    "notes": "Secteur Sud-Ouest",
+    "source": "CIVIS / DAAF",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.438686,
+     -21.326047
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "refuge",
+    "nom": "SPA de La Réunion – refuge Nord",
+    "adresse": "110 rue André Lardy",
+    "code_postal": "97438",
+    "commune": "Sainte-Marie",
+    "telephone": "06 92 30 86 88",
+    "email": "spa.reunion@orange.fr",
+    "web": "https://www.facebook.com/profile.php?id=100064761247130",
+    "notes": "Lun.–sam. 10h–17h",
+    "source": "Préfecture 2023",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.526288,
+     -20.902808
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "refuge",
+    "nom": "SPA du Sud",
+    "adresse": "199 chemin Charrette",
+    "code_postal": "97410",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 25 98 17",
+    "email": "spa.dusud@gmail.com",
+    "web": "https://www.facebook.com/Spadusud",
+    "notes": "Même site que la fourrière CIVIS",
+    "source": "Préfecture 2023",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.438686,
+     -21.326047
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "refuge",
+    "nom": "Refuge SPA du Grand Prado",
+    "adresse": "Grand Prado",
+    "code_postal": "97438",
+    "commune": "Sainte-Marie",
+    "telephone": "02 62 28 67 78",
+    "email": "",
+    "web": "",
+    "notes": "Position approximative (quartier)",
+    "source": "APPAR",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.531846,
+     -20.900392
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "refuge",
+    "nom": "Refuge SPA du Tampon",
+    "adresse": "chemin de la Bergerie, Bérive",
+    "code_postal": "97430",
+    "commune": "Le Tampon",
+    "telephone": "02 62 43 45 21",
+    "email": "",
+    "web": "",
+    "notes": "Possiblement fermé, à vérifier",
+    "source": "DAAF / APPAR",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.5493,
+     -21.280661
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "dispensaire",
+    "nom": "SPA Réunion – dispensaire de stérilisation",
+    "adresse": "26 rue des Écoliers, Moufia, Sainte-Clotilde",
+    "code_postal": "97490",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 41 50 44 / 06 92 67 02 37",
+    "email": "dispensaire.spa@orange.fr",
+    "web": "",
+    "notes": "Stérilisation gratuite pour non-imposables (secteur CINOR)",
+    "source": "Ordre des vétérinaires / Koz'Animal",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.493785,
+     -20.899187
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire du Barachois",
+    "adresse": "14 rue de l'Artillerie",
+    "code_postal": "97400",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 21 22 90",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.45089,
+     -20.87258
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire Providence",
+    "adresse": "13 boulevard de Saint-François",
+    "code_postal": "97400",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 20 18 18",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.458937,
+     -20.896284
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire Eucalyptus",
+    "adresse": "24 route des Eucalyptus",
+    "code_postal": "97400",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 47 77 46",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.431019,
+     -20.887855
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire de la Montagne – Luna Park",
+    "adresse": "24b chemin Hautbois",
+    "code_postal": "97417",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 23 95 68",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.424972,
+     -20.887726
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Bourbon Véto",
+    "adresse": "40 rue Jacob",
+    "code_postal": "97400",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 21 40 28",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.460117,
+     -20.887862
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire Weber Bénard",
+    "adresse": "30 boulevard Jean Jaurès",
+    "code_postal": "97400",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 23 51 06",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.451069,
+     -20.889688
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire Hossein-Zadeh / Roy",
+    "adresse": "34 boulevard du Chaudron, Sainte-Clotilde",
+    "code_postal": "97490",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 29 84 04",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.492529,
+     -20.893839
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire Vétologie",
+    "adresse": "10 rue de Béarn, Sainte-Clotilde",
+    "code_postal": "97490",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 47 16 08",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.490152,
+     -20.903331
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire du Dr Danneels",
+    "adresse": "130 route du Bois de Nèfles, Sainte-Clotilde",
+    "code_postal": "97490",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 97 75 54",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.475817,
+     -20.899966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire RP",
+    "adresse": "80 rue Léopold Rambaud, Sainte-Clotilde",
+    "code_postal": "97490",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 29 11 01",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.477682,
+     -20.886193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire Chane-Po",
+    "adresse": "106 avenue Marcel Hoarau, Sainte-Clotilde",
+    "code_postal": "97490",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 11 77 83",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.488513,
+     -20.907271
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire de la Bretagne",
+    "adresse": "106 rue Gabriel Macé, Sainte-Clotilde",
+    "code_postal": "97490",
+    "commune": "Saint-Denis",
+    "telephone": "02 62 72 22 29",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.49695,
+     -20.913852
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire de la Rivière des Pluies",
+    "adresse": "16 avenue Roland Garros",
+    "code_postal": "97438",
+    "commune": "Sainte-Marie",
+    "telephone": "02 62 53 43 43",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.509427,
+     -20.898796
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire Duparc",
+    "adresse": "2 rue Louis Descottes",
+    "code_postal": "97438",
+    "commune": "Sainte-Marie",
+    "telephone": "06 34 22 12 04",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.521143,
+     -20.899487
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique Vet'Alizés Sainte-Suzanne",
+    "adresse": "8 avenue Pierre Mendès France",
+    "code_postal": "97441",
+    "commune": "Sainte-Suzanne",
+    "telephone": "02 62 30 35 35",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.598998,
+     -20.903069
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Vet'Alizés Saint-André",
+    "adresse": "614 avenue des Mascareignes",
+    "code_postal": "97440",
+    "commune": "Saint-André",
+    "telephone": "06 92 48 45 45",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.647037,
+     -20.937399
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire de Saint-André",
+    "adresse": "600 chemin Ravine Creuse",
+    "code_postal": "97440",
+    "commune": "Saint-André",
+    "telephone": "02 62 46 31 82 / 02 62 41 40 40",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.664829,
+     -20.964682
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire Kon-Sun-Tack (Chat Blanc)",
+    "adresse": "565 avenue Île de France",
+    "code_postal": "97440",
+    "commune": "Saint-André",
+    "telephone": "02 62 48 08 08",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.649192,
+     -20.955543
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire de Bras-Panon",
+    "adresse": "50 RN 2002",
+    "code_postal": "97412",
+    "commune": "Bras-Panon",
+    "telephone": "02 62 40 40 42",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.68292,
+     -20.997773
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire des Marsouins",
+    "adresse": "2 RN2",
+    "code_postal": "97470",
+    "commune": "Saint-Benoît",
+    "telephone": "02 62 50 33 89",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.695202,
+     -21.061724
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire des Plaines",
+    "adresse": "11 bis cité ouvrière des Plaines",
+    "code_postal": "97470",
+    "commune": "Saint-Benoît",
+    "telephone": "06 92 88 77 26",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.71354,
+     -21.049413
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "FamilyVets La Possession",
+    "adresse": "84 rue Mahatma Gandhi",
+    "code_postal": "97419",
+    "commune": "La Possession",
+    "telephone": "02 62 22 02 85",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.328534,
+     -20.944683
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Selarl Dr Reche",
+    "adresse": "12 rue Victor Schoelcher",
+    "code_postal": "97419",
+    "commune": "La Possession",
+    "telephone": "02 62 22 28 00",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.334074,
+     -20.931084
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "FamilyVets Le Port",
+    "adresse": "31 boulevard de Brest",
+    "code_postal": "97420",
+    "commune": "Le Port",
+    "telephone": "02 62 43 47 30",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.296448,
+     -20.935028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "FamilyVets Saint-Paul",
+    "adresse": "153 rue Marius et Ary Leblond",
+    "code_postal": "97460",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 45 57 14",
+    "email": "",
+    "web": "https://clinvetfm.com/",
+    "notes": "Urgences et gardes hors horaires",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.274741,
+     -21.005352
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire de Savanna",
+    "adresse": "1 rue Jules Thirel",
+    "code_postal": "97460",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 45 13 14",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.297348,
+     -20.98602
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire de la Plaine",
+    "adresse": "3 chemin Boutique Rouge",
+    "code_postal": "97411",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 59 30 33",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.330692,
+     -20.978798
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Vétérinaire Danneels Fleurimont",
+    "adresse": "5 chemin Chevalier",
+    "code_postal": "97435",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 24 25 31",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.270214,
+     -21.037149
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire Cararo",
+    "adresse": "57 rue Joseph Hubert",
+    "code_postal": "97435",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 55 76 92",
+    "email": "",
+    "web": "",
+    "notes": "Saint-Gilles-les-Hauts",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.267456,
+     -21.050081
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire de Saint-Gilles",
+    "adresse": "40 rue Antoine de Bertin",
+    "code_postal": "97434",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 24 19 49",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.233253,
+     -21.088316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire de Grand Fond",
+    "adresse": "7 rue de la Cheminée",
+    "code_postal": "97434",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 38 10 14",
+    "email": "",
+    "web": "",
+    "notes": "Saint-Gilles-les-Bains",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.21985,
+     -21.039474
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire du Gatto-Ro",
+    "adresse": "177 avenue de la Grande Ourse",
+    "code_postal": "97434",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 54 90 82",
+    "email": "",
+    "web": "",
+    "notes": "Mont Roquefeuil",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.228916,
+     -21.065458
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Vet'O Lagon",
+    "adresse": "4 rue des Maldives",
+    "code_postal": "97434",
+    "commune": "Saint-Paul",
+    "telephone": "",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.226463,
+     -21.075106
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "SO Véto La Saline",
+    "adresse": "214 rue Jean Albany",
+    "code_postal": "97422",
+    "commune": "Saint-Paul",
+    "telephone": "02 62 96 99 35",
+    "email": "",
+    "web": "",
+    "notes": "La Saline-les-Hauts",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.268914,
+     -21.07698
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Selarlu Beaudouard",
+    "adresse": "18 rue du Kiosque",
+    "code_postal": "97426",
+    "commune": "Les Trois-Bassins",
+    "telephone": "06 92 52 75 24",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.296885,
+     -21.106866
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "FamilyVets Saint-Leu",
+    "adresse": "1 rue Compagnie des Indes",
+    "code_postal": "97436",
+    "commune": "Saint-Leu",
+    "telephone": "02 62 34 91 64",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.287073,
+     -21.165231
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Selarlu Bonneville",
+    "adresse": "234 rue du Général Lambert",
+    "code_postal": "97436",
+    "commune": "Saint-Leu",
+    "telephone": "02 62 34 81 08",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.287788,
+     -21.174804
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire des Alizés",
+    "adresse": "26 rue des Mascareignes",
+    "code_postal": "97436",
+    "commune": "Saint-Leu",
+    "telephone": "02 62 71 08 44",
+    "email": "",
+    "web": "",
+    "notes": "La Pointe des Châteaux",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.279224,
+     -21.1462
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "SO Véto Piton Saint-Leu",
+    "adresse": "11 rue Adrien Lagourgue",
+    "code_postal": "97424",
+    "commune": "Saint-Leu",
+    "telephone": "02 62 39 00 43",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.305927,
+     -21.214819
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "SO Véto Étang-Salé-les-Bains",
+    "adresse": "14 place de la Principauté d'Andorre",
+    "code_postal": "97427",
+    "commune": "L'Étang-Salé",
+    "telephone": "02 62 26 67 35",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.334681,
+     -21.272202
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire Autret-Reps",
+    "adresse": "29A avenue Raymond Barre",
+    "code_postal": "97427",
+    "commune": "L'Étang-Salé",
+    "telephone": "02 62 43 44 17",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.359756,
+     -21.261098
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "SO Véto Les Avirons",
+    "adresse": "42 avenue du Général de Gaulle",
+    "code_postal": "97425",
+    "commune": "Les Avirons",
+    "telephone": "02 62 38 14 88",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.332921,
+     -21.239717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "SO Véto Saint-Louis",
+    "adresse": "12 rue de la Poudrière",
+    "code_postal": "97450",
+    "commune": "Saint-Louis",
+    "telephone": "02 62 26 02 05",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.407174,
+     -21.284376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "SO Véto Rivière Saint-Louis",
+    "adresse": "130 route de Cilaos",
+    "code_postal": "97421",
+    "commune": "Saint-Louis",
+    "telephone": "02 62 70 21 34",
+    "email": "",
+    "web": "",
+    "notes": "La Rivière",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.438003,
+     -21.274188
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "HappyVetRun La Rivière",
+    "adresse": "195 rue de Cilaos",
+    "code_postal": "97421",
+    "commune": "Saint-Louis",
+    "telephone": "02 62 70 03 21",
+    "email": "",
+    "web": "",
+    "notes": "La Rivière",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.443999,
+     -21.270416
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire du Bon Port",
+    "adresse": "20 avenue du Président Mitterrand",
+    "code_postal": "97410",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 32 56 67",
+    "email": "",
+    "web": "https://cliniquedubonport.fr/",
+    "notes": "Permanence de soins jour et nuit",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.480825,
+     -21.342898
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "RunVet",
+    "adresse": "105 avenue du Président Mitterrand",
+    "code_postal": "97410",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 35 15 15",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.484677,
+     -21.344603
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Vet Alliance Sud",
+    "adresse": "99 rue Augustin Archambaud",
+    "code_postal": "97410",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 25 15 26",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.479093,
+     -21.33253
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "VetoRun",
+    "adresse": "rue des Artisans, ZI n°2",
+    "code_postal": "97410",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 96 36 34",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.475952,
+     -21.320883
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Véto P'tits Soins",
+    "adresse": "56 route de l'Entre-Deux",
+    "code_postal": "97410",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 34 15 14",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.440927,
+     -21.296227
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Chez Flo Véto",
+    "adresse": "8 bis rue Pasteur, Ravine des Cabris",
+    "code_postal": "97432",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 49 48 47",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.471425,
+     -21.284172
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "SCP Madelenat-Parot",
+    "adresse": "41 ligne Cambrai",
+    "code_postal": "97432",
+    "commune": "Saint-Pierre",
+    "telephone": "02 62 49 61 95",
+    "email": "",
+    "web": "",
+    "notes": "Ravine des Cabris",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.472811,
+     -21.287406
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire du Vieux Mo",
+    "adresse": "215 rue Mahé de Labourdonnais",
+    "code_postal": "97429",
+    "commune": "Petite-Île",
+    "telephone": "02 62 56 87 46",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.565399,
+     -21.35534
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Citivéto Le Tampon",
+    "adresse": "36 rue Marius et Ary Leblond",
+    "code_postal": "97430",
+    "commune": "Le Tampon",
+    "telephone": "02 62 27 48 01",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.518737,
+     -21.285491
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire des Hauts",
+    "adresse": "259 rue Jules Bertaut",
+    "code_postal": "97430",
+    "commune": "Le Tampon",
+    "telephone": "02 62 27 01 37",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.519509,
+     -21.278888
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire des Hauts",
+    "adresse": "4 impasse des Pommiers",
+    "code_postal": "97418",
+    "commune": "Le Tampon",
+    "telephone": "02 62 27 01 37",
+    "email": "",
+    "web": "",
+    "notes": "Plaine-des-Cafres",
+    "source": "Ordre des vétérinaires",
+    "approximatif": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.559604,
+     -21.222897
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Taovet Run",
+    "adresse": "268 chemin Rosé Payet",
+    "code_postal": "97430",
+    "commune": "Le Tampon",
+    "telephone": "02 62 42 99 87",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.50759,
+     -21.265116
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Clinique vétérinaire du Sud Sauvage",
+    "adresse": "1 rue Léon Dehaulme",
+    "code_postal": "97480",
+    "commune": "Saint-Joseph",
+    "telephone": "02 62 56 51 27",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.606634,
+     -21.379354
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "categorie": "veterinaire",
+    "nom": "Cabinet vétérinaire Husson-Léger",
+    "adresse": "7C rue Raphaël Babet",
+    "code_postal": "97480",
+    "commune": "Saint-Joseph",
+    "telephone": "02 62 56 66 66",
+    "email": "",
+    "web": "",
+    "notes": "",
+    "source": "Ordre des vétérinaires",
+    "approximatif": false
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.604973,
+     -21.378336
+    ]
+   }
+  }
+ ]
+}
