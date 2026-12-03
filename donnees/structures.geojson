@@ -121,21 +121,21 @@
    "properties": {
     "categorie": "fourriere",
     "nom": "Fourrière CASUD",
-    "adresse": "chemin de la Bergerie, Bérive",
+    "adresse": "33 bis chemin de la Bergerie, Bérive",
     "code_postal": "97430",
     "commune": "Le Tampon",
     "telephone": "0800 327 327 / 02 62 27 15 17",
     "email": "contact@casud.re",
     "web": "https://www.casud.re",
-    "notes": "Secteur Sud (Le Tampon, Saint-Joseph, Saint-Philippe, Entre-Deux). Sur le même site que le refuge Ti Lou",
-    "source": "CASUD / Koz'Animal / information locale",
-    "approximatif": true
+    "notes": "Secteur Sud (Le Tampon, Saint-Joseph, Saint-Philippe, Entre-Deux). Sur le même site que le refuge Ti Lou. Reçoit aussi les dossiers de la campagne de stérilisation (campagne-sterilisation@casud.re)",
+    "source": "casud.re / Koz'Animal",
+    "approximatif": false
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     55.5493,
-     -21.280661
+     55.533776,
+     -21.28768
     ]
    }
   },
@@ -226,8 +226,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     55.5493,
-     -21.280661
+     55.533776,
+     -21.28768
     ]
    }
   },

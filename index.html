@@ -144,7 +144,8 @@ footer a{color:var(--doux)}
       <li><b style="color:var(--refuge)">Refuges et SPA</b> : pour adopter ou confier un animal ;</li>
       <li><b style="color:var(--dispensaire)">Dispensaire</b> et <b style="color:var(--veterinaire)">vétérinaires</b> : pour soigner, identifier, stériliser ;</li>
       <li><b>Territoires colorés</b> : cliquez sur votre commune pour savoir quelle campagne de stérilisation contacter
-        (gratuite ou à prix réduit pour les foyers modestes) et quelle fourrière couvre votre secteur ;</li>
+        et quelle fourrière couvre votre secteur. Pour les foyers à faibles revenus (en général non imposables),
+        la stérilisation d'un chien ou d'un chat est gratuite ou à prix réduit, jusqu'à 2 animaux par an ;</li>
       <li><b>Associations et relais</b> : dans le panneau, avec leurs contacts.</li>
     </ul>
     <p>Cliquez sur un point pour voir ses coordonnées, puis sur <b>« Y aller »</b> pour obtenir l'itinéraire dans Google Maps.</p>
@@ -187,6 +188,14 @@ function fiche(p){
   if(p.web) lignes.push("🔗 " + lien(p.web));
   if(p.notes) lignes.push(`<i>${esc(p.notes)}</i>`);
   return lignes.join("<br>");
+}
+
+// Conditions d'une campagne de stérilisation (fiche commune et onglet Contacts utiles).
+function detailsCampagne(s){
+  return [["Qui peut en bénéficier", s.conditions], ["Ce qui est pris en charge", s.tarif],
+          ["Justificatifs", s.justificatifs], ["Comment faire", s.demarche], ["Statut", s.statut]]
+    .filter(([, v]) => v).map(([k, v]) => `<br><b class="sous-titre">${k} :</b> ${esc(v)}`).join("") +
+    (s.source ? `<br><span style="color:#888;font-size:.72rem">Source : ${esc(s.source)}</span>` : "");
 }
 
 // Itinéraire Google Maps depuis la position de l'utilisateur. Quand notre point n'est qu'approximatif,
@@ -259,11 +268,12 @@ function demarrer(){
       const assos = assosDe[nom] || [];
       couche.bindPopup(`<div class="cat" style="color:${EPCI_COULEURS[s.epci]}">${esc(s.epci)} · ${esc(s.nom_long)}</div>` +
         `<h3>${esc(nom)}</h3>` +
-        `<b>Campagne de stérilisation</b> (foyers modestes)<br>☎ ${tel(s.telephone)}` +
-        (s.horaires ? `<br>${esc(s.horaires)}` : "") + (s.web ? `<br>🔗 ${lien(s.web)}` : "") +
+        `<b>Campagne de stérilisation</b> : chiens et chats des foyers à faibles revenus<br>☎ ${tel(s.telephone)}` +
+        (s.horaires ? ` · ${esc(s.horaires)}` : "") +
+        detailsCampagne(s) + (s.web ? `<br>🔗 ${lien(s.web)}` : "") +
         `<br><br><b>Fourrière du secteur</b><br>${esc(s.fourriere)}` +
         (assos.length ? `<br><br><b>Associations dont le siège est ici</b><ul>${assos.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""),
-        {maxWidth: 300});
+        {maxWidth: 320, maxHeight: 360});
       couche.on("mouseover", () => couche.setStyle({fillOpacity: .32}));
       couche.on("mouseout", () => territoires.resetStyle(couche));
     }
@@ -341,7 +351,7 @@ function afficher(){
     const blocs = onglet === "assos"
       ? [["Associations de sauvetage et relais (sans local public)", annexes.associations],
          ["Relais basés hors de l'île", annexes.relais_hors_ile]]
-      : [["Campagnes de stérilisation (foyers modestes)", annexes.sterilisation],
+      : [["Campagnes de stérilisation (foyers à faibles revenus)", annexes.sterilisation],
          ["Fourrière non localisée", annexes.fourrieres],
          ["Vétérinaires à domicile / itinérants", annexes.veterinaires_mobiles],
          ["Contacts utiles", annexes.contacts_utiles],
@@ -349,7 +359,10 @@ function afficher(){
     el.innerHTML = blocs.map(([titre, items]) => {
       const f = (items || []).filter(a => !q || norm(`${a.nom} ${a.secteur || ""} ${a.commune || ""}`).includes(q));
       if(!f.length) return "";
-      return `<div class="groupe">${titre} (${f.length})</div>` + f.map(a => `<div class="carte-info"><b>${esc(a.nom)}</b>` +
+      const intro = items === annexes.sterilisation && annexes.sterilisation_cadre
+        ? `<div class="carte-info" style="color:var(--doux)">${esc(annexes.sterilisation_cadre)}</div>` : "";
+      return `<div class="groupe">${titre} (${f.length})</div>` + intro + f.map(a => `<div class="carte-info"><b>${esc(a.nom)}</b>` +
+        (a.conditions ? detailsCampagne(a) : "") +
         [a.commune && `📍 Siège : ${esc(a.commune)} <span style="color:var(--doux)">(${esc(a.source_commune)})</span>`,
          a.secteur && esc(a.secteur), a.horaires && esc(a.horaires), a.telephone && "☎ " + tel(a.telephone),
          a.email && `✉ <a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`, a.web && "🔗 " + lien(a.web),
