@@ -13,7 +13,7 @@ Ce dépôt réunit trois types de contenus, chacun sous une licence ouverte.
 ## Données : Licence Ouverte 2.0
 
 Vous pouvez réutiliser, modifier et redistribuer librement la base `donnees/`, y compris à des fins commerciales,
-à condition de mentionner la source : « Geomark SIG Solutions, Défense animale à La Réunion, 2026 » et la date de
+à condition de mentionner la source : « Geomark SIG Solutions, Zanimo 974 – La carte de la protection animale à La Réunion, 2026 » et la date de
 dernière mise à jour. Texte de la licence : https://www.etalab.gouv.fr/licence-ouverte-open-licence/
 
 La base est une compilation d'informations publiques. Les sources gardent leurs propres conditions :

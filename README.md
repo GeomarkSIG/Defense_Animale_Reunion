@@ -1,4 +1,4 @@
-# Défense animale à La Réunion
+# Zanimo 974 – La carte de la protection animale à La Réunion
 
 **Carte interactive :** https://geomarksig.github.io/Defense_Animale_Reunion/
 **Carte à imprimer (A3) :** [`sorties/carte_A3_defense_animale_reunion.pdf`](sorties/carte_A3_defense_animale_reunion.pdf)

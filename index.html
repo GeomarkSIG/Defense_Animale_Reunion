@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Défense animale à La Réunion</title>
+<title>Zanimo 974 – La carte de la protection animale à La Réunion</title>
 <meta name="description" content="Carte des fourrières, refuges, dispensaires, vétérinaires et associations de protection animale à La Réunion.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -94,7 +94,8 @@ footer .credit b{color:var(--encre)}
 #accueil[hidden]{display:none}
 #accueil .boite{background:var(--panneau);color:var(--encre);border-radius:12px;max-width:540px;width:100%;max-height:100%;
   overflow-y:auto;padding:22px 24px;box-shadow:0 10px 40px rgba(0,0,0,.35);line-height:1.5;font-size:.92rem}
-#accueil h2{margin:0 0 8px;font-size:1.25rem}
+#accueil h2{margin:0;font-size:1.35rem}
+#accueil .accroche{margin:2px 0 10px;color:var(--accent);font-weight:600}
 .animaux{display:flex;justify-content:space-between;gap:6px;margin:-4px 0 14px}
 .animaux figure{margin:0;flex:1;text-align:center}
 .animaux svg{width:100%;max-width:72px;height:auto;display:block;margin:0 auto}
@@ -130,8 +131,8 @@ footer .credit b{color:var(--encre)}
     <header>
       <button id="bascule" type="button" aria-expanded="true">Masquer</button>
       <button id="info" type="button" title="À propos de la carte" aria-label="À propos de la carte">ⓘ</button>
-      <h1>Défense animale à La Réunion</h1>
-      <p class="sous">Fourrières, refuges, dispensaires, vétérinaires et associations : liste non exhaustive.</p>
+      <h1>Zanimo 974</h1>
+      <p class="sous">La carte de la protection animale à La Réunion : fourrières, refuges, vétérinaires et associations.</p>
     </header>
     <div class="filtres" id="filtres"></div>
     <div class="recherche"><input id="q" type="search" placeholder="Rechercher un nom, une commune…" aria-label="Rechercher"></div>
@@ -204,7 +205,8 @@ footer .credit b{color:var(--encre)}
         <circle cx="44" cy="25" r="1.7" fill="#fff"/><circle cx="54" cy="41" r="1.3" fill="#2a1650"/>
       </svg><figcaption>Chevaux</figcaption></figure>
     </div>
-    <h2 id="accueil-titre">Défense animale à La Réunion</h2>
+    <h2 id="accueil-titre">Zanimo 974</h2>
+    <p class="accroche">La carte de la protection animale à La Réunion</p>
     <p>Cette carte rassemble, en un seul endroit, les structures qui viennent en aide aux animaux sur l'île :</p>
     <ul>
       <li><b style="color:var(--fourriere)">Fourrières</b> : un chien ou un chat errant ou perdu y est d'abord emmené ;</li>

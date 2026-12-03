@@ -255,7 +255,8 @@ def main():
                     ha="center", va="center", zorder=6)
 
     # ---------- Bandeau de titre ----------
-    texte(10, 15, "Défense animale à La Réunion", 22, poids="bold")
+    texte(10, 15, "Zanimo 974", 22, poids="bold")
+    texte(56, 15, "– La carte de la protection animale à La Réunion", 16, "#0b7285", "bold")
     texte(10, 22.5, "Fourrières, refuges, dispensaire et vétérinaires · campagnes de stérilisation · associations "
           "de protection animale", 9.5, DOUX)
     texte(LARG - 10, 15, "Décembre 2026", 9.5, DOUX, ha="right")
