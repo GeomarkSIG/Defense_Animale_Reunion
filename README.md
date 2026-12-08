@@ -46,6 +46,7 @@ Il a deux usages :
 La carte est faite pour être tenue à jour collectivement. Une structure ou une association peut demander l'ajout, la
 correction ou le **retrait** de ses informations :
 
+- avec le [formulaire de correction](https://geomarksig.github.io/Defense_Animale_Reunion/formulaire_correction.html) ;
 - par mail : **contact@geomark-sig.fr** ;
 - ou en ouvrant une *issue* sur ce dépôt.
 

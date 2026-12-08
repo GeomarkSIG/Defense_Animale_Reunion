@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zanimo 974 – Corriger une fiche</title>
+<style>
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f4f1ea;color:#1f2a33;line-height:1.45}
+  main{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:1.5rem;margin:.2em 0}
+  label{display:block;margin-top:14px;font-weight:600}
+  input,select,textarea{box-sizing:border-box;width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #c9c3b8;border-radius:6px;background:#fff}
+  textarea{min-height:70px;resize:vertical}
+  .accord{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  .accord input{width:auto;margin-top:5px}
+  button{margin-top:18px;margin-right:8px;padding:11px 18px;font:inherit;font-weight:600;border:1px solid #2b8a3e;border-radius:6px;cursor:pointer;background:#2b8a3e;color:#fff}
+  button.second{background:#fff;color:#2b8a3e}
+  .aide{font-size:.9rem;color:#5f6b76}
+  #etat{margin-top:14px;font-weight:600}
+  #apercu{display:none;margin-top:10px;min-height:220px}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Retour à la carte</a></p>
+  <h1>Zanimo 974 – Corriger une fiche</h1>
+  <p>Zanimo 974 recense les structures de protection animale de La Réunion à partir de sources publiques.
+     Vous avez repéré une erreur ou souhaitez mettre à jour votre fiche ? Indiquez-le ci-dessous.
+     Les corrections sont vérifiées avant publication.</p>
+
+  <form id="f">
+    <label>Nom de la structure *<input name="nom" required></label>
+    <label>Type *
+      <select name="type" required>
+        <option value="">Choisir…</option>
+        <option>Fourrière</option><option>Refuge</option><option>Association</option>
+        <option>Vétérinaire</option><option>Dispensaire</option>
+      </select>
+    </label>
+    <label>Commune *<input name="commune" required></label>
+    <label>Information à corriger *<input name="champ" required placeholder="Téléphone, adresse, horaires, retrait…"></label>
+    <label>Valeur actuelle<textarea name="actuelle"></textarea></label>
+    <label>Valeur correcte *<textarea name="correcte" required></textarea></label>
+    <label>Source ou justificatif<input name="source" placeholder="Site, courrier…"></label>
+    <label>Votre e-mail (facultatif)<input name="email" type="email"></label>
+    <label class="accord"><input type="checkbox" required>
+      <span>J'accepte que les informations sur la structure soient publiées sur la carte. *</span></label>
+    <p class="aide">Votre e-mail sert uniquement à vous répondre : il n'est pas publié et il est supprimé après traitement.
+       Ne saisissez pas de coordonnées personnelles de particuliers.</p>
+    <button type="submit">Préparer le mail</button>
+    <button type="button" class="second" id="copier">Copier le texte</button>
+    <p class="aide">« Préparer le mail » ouvre votre messagerie. Si rien ne s'ouvre (webmail), utilisez « Copier le texte »
+       et collez-le dans un mail adressé à <strong>contact@geomark-sig.fr</strong>.</p>
+  </form>
+  <p id="etat" role="status"></p>
+  <textarea id="apercu" readonly aria-label="Texte du message"></textarea>
+</main>
+<script>
+(function () {
+  var DEST = 'contact@geomark-sig.fr';
+  var form = document.getElementById('f');
+  var etat = document.getElementById('etat');
+  var apercu = document.getElementById('apercu');
+
+  function message() {
+    var v = function (n) { return form.elements[n].value.trim() || '-'; };
+    return {
+      objet: 'Zanimo 974 – correction : ' + v('nom'),
+      corps: [
+        'Structure : ' + v('nom'),
+        'Type : ' + v('type'),
+        'Commune : ' + v('commune'),
+        'Information à corriger : ' + v('champ'),
+        'Valeur actuelle : ' + v('actuelle'),
+        'Valeur correcte : ' + v('correcte'),
+        'Source : ' + v('source'),
+        'E-mail de contact : ' + v('email'),
+        'Accord de publication : oui'
+      ].join('\n')
+    };
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = message();
+    location.href = 'mailto:' + DEST + '?subject=' + encodeURIComponent(m.objet) + '&body=' + encodeURIComponent(m.corps);
+    etat.textContent = 'Envoyez le mail depuis votre messagerie pour terminer.';
+  });
+
+  document.getElementById('copier').addEventListener('click', function () {
+    if (!form.reportValidity()) return;
+    var m = message();
+    apercu.value = 'À : ' + DEST + '\nObjet : ' + m.objet + '\n\n' + m.corps;
+    apercu.style.display = 'block';
+    apercu.select();
+    var manuel = function () { etat.textContent = 'Copiez le texte ci-dessous (Ctrl+C ou appui long).'; };
+    if (!navigator.clipboard) { manuel(); return; }
+    navigator.clipboard.writeText(apercu.value).then(function () {
+      etat.textContent = 'Texte copié. Collez-le dans un mail à ' + DEST + '.';
+    }, manuel);
+  });
+})();
+</script>
+</body>
+</html>
